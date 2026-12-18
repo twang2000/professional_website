@@ -17,3 +17,5 @@ Install Ruby and Bundler, then run `bundle install` and `bundle exec jekyll serv
 ## Resume
 
 The digital and one-page print PDFs live in `assets/documents`. Update the PDFs and web resume together.
+
+The plush seal follows a supplied soft-toy reference. Happy hop adds a decaying bounce and squash/stretch; paused visitors get static happy and greeting poses. Home resets rotation, Enter waves, and H hops. The How it works link opens the project explanation and source.

@@ -4,21 +4,23 @@ title: Software for backend tools and Linux systems
 description: Tuan Wang builds Python backend tools, Linux automation, and distributed systems. Explore his work, meet an interactive harbor seal, and download his resume.
 ---
 <section class="hero" aria-labelledby="intro-title">
+<div class="hero-intro">
 <h1 id="intro-title">Tuan Wang</h1>
 <h2>Software for backend tools and Linux systems.</h2>
 <div class="hero-details">
-<p class="hero-copy">Python backend tools, Linux host automation, and distributed systems.<br class="desktop-break"> MS Computer Science expected May 2027, available now.</p>
+<p class="hero-copy">Python backend tools, Linux host automation, and distributed systems. MS Computer Science expected May 2027, available now.</p>
 <div class="hero-actions">
 <a class="button" href="{{ '/resume/' | relative_url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v6h5M9 12h7M9 16h7"/></svg>View resume</a>
 <a class="button button-outline" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 5-6 7 6 7m10-14 6 7-6 7M14 2l-4 20"/></svg>Explore projects</a>
-</div></div>
+</div></div></div>
 <figure class="seal-exhibit" aria-labelledby="seal-caption">
 <div class="seal-stage" id="seal-stage">
-<canvas id="seal-canvas" tabindex="0" role="img" aria-label="Interactive baby harbor seal. Drag or use left and right arrow keys to rotate; press Enter to wave." aria-describedby="seal-caption"></canvas>
+<canvas id="seal-canvas" tabindex="0" role="img" aria-label="Interactive plush baby seal. Drag or use arrow keys to rotate, Enter to wave, H to hop, and Home to face forward." aria-describedby="seal-caption"></canvas>
 <p id="seal-fallback" class="seal-fallback">A little harbor seal lives here when 3D is available.</p>
 </div>
-<figcaption id="seal-caption">A little break from backend work.<span>Drag to turn · tap to say hello</span></figcaption>
-<div class="seal-controls"><button id="seal-wave" type="button" disabled>Say hello</button><button id="seal-motion" type="button" aria-pressed="false" disabled>Pause motion</button></div>
+<figcaption id="seal-caption">Serious about systems. Soft spot for seals.<span>Drag to turn · tap to say hello · double-tap for a happy hop</span></figcaption>
+<div class="seal-controls"><button id="seal-wave" type="button" disabled>Say hello</button><button id="seal-hop" type="button" disabled>Happy hop</button><button id="seal-motion" type="button" aria-pressed="false" disabled>Pause motion</button></div>
+<a class="seal-about" href="{{ '/projects/#harbor-seal' | relative_url }}">How it works</a>
 <noscript><p>Enable JavaScript to meet the interactive 3D harbor seal.</p></noscript>
 </figure>
 </section>
@@ -31,4 +33,4 @@ description: Tuan Wang builds Python backend tools, Linux automation, and distri
 <article class="project-card"><div class="project-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="3"/><circle cx="4" cy="19" r="3"/><circle cx="20" cy="19" r="3"/><path d="m10 7-5 9m9-9 5 9M7 19h10"/></svg><h3>Distributed file sharing</h3></div><p>A team project building a distributed file sharing system with Python, aioquic, and Docker.</p><p><strong>Role:</strong> Contributed QA, networking and scripts.</p><a href="{{ '/projects/#distributed-file-sharing' | relative_url }}">View project <span aria-hidden="true">→</span><span class="sr-only">: Distributed file sharing</span></a></article>
 </div></section>
 <section class="home-close"><div><h2>Let’s build something useful.</h2><p>Available for full-time work now, with nationwide relocation and on-site availability. No sponsorship required.</p></div><a class="button button-outline" href="mailto:tuanwang1@gmail.com">Get in touch <span aria-hidden="true">→</span></a></section>
-<script type="module" src="{{ '/assets/js/seal.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/seal.js?v=plush2' | relative_url }}"></script>

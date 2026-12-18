@@ -11,15 +11,15 @@ colors:
 typography:
   display:
     fontFamily: "Sarala, Arial, sans-serif"
-    fontSize: "89px"
+    fontSize: "76px"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.04em"
   headline:
     fontFamily: "Sarala, Arial, sans-serif"
-    fontSize: "48px"
+    fontSize: "44px"
     fontWeight: 700
-    lineHeight: 1.2
+    lineHeight: 1.22
     letterSpacing: "-0.03em"
   title:
     fontFamily: "Sarala, Arial, sans-serif"
@@ -39,7 +39,7 @@ rounded:
   button: "8px"
   card: "12px"
   icon: "9px"
-  seal-control: "6px"
+  seal-control: "8px"
 spacing:
   grid-gap: "24px"
   action-gap: "24px"
@@ -69,12 +69,12 @@ components:
 ## Overview
 **Creative North Star: "The Clear Introduction"**
 
-A clear, personal engineering portfolio with a cool near-white ground, deep navy typography, and blue actions. The approved composition gives the name, work, and recruiter actions generous space. A small procedural baby harbor seal adds warmth beside the introduction without obscuring the text or actions.
+A clear, personal engineering portfolio with a cool near-white ground, deep navy typography, and blue actions. The approved composition gives the name, work, and recruiter actions generous space. A prominent procedural plush seal sits in its own padded hero column, following the user-supplied soft-toy reference. It showcases interaction and animation without obscuring the text or actions.
 
 **Key Characteristics:**
 - Clear sans-serif hierarchy and generous whitespace.
 - Quiet outlined cards with pale blue icon tiles.
-- A playful, supplementary Three.js harbor seal.
+- A playful Three.js coding showcase with a round plush seal.
 
 ## Colors
 A cool, restrained palette puts navy text and blue actions on a near-white ground.
@@ -89,30 +89,30 @@ A cool, restrained palette puts navy text and blue actions on a near-white groun
 - **Quiet Outline** (`#ccd5e3`): card borders and section separators.
 - **Ice Blue** (`#e8f2ff`): icon tiles and seal-control hover fill.
 
-Links use `#075ec9`; focus outlines use `#165bc4`. The seal has its own cream fur and gray spots, with transparent canvas surroundings.
+Links use `#075ec9`; focus outlines use `#165bc4`. The seal uses near-white plush material, pink cheeks, dark glossy eyes, and pale gray forehead marks, with transparent canvas surroundings.
 
 ## Typography
 **Display / Body / Label Fonts:** self-hosted Sarala, Arial, sans-serif. Regular and bold weights provide a consistent, approachable voice.
 
 ### Hierarchy
-- **Display:** 89px bold name, tightening to 76px, 66px, then 55px at the responsive thresholds.
-- **Headline:** 48px bold hero statement, reducing to 40px, 36px, then 31px.
+- **Display:** 76px bold name, tightening to 68px, 66px, then 55px at the responsive thresholds.
+- **Headline:** 44px bold hero statement, reducing to 38px, 40px, then 31px.
 - **Title:** 27px bold project titles; general section headings use 36px and the Projects heading uses 40px.
-- **Body:** 18px / 1.65 base; hero copy uses 25px / 1.55, reducing to 21px and 18px. Card prose uses 18px / 1.5 on desktop.
-- **Label:** 14px seal caption and footer; secondary seal instruction and controls use 12px.
+- **Body:** 18px / 1.65 base; hero copy uses 22px / 1.6, reducing to 20px, 21px, and 18px. Card prose uses 18px / 1.5 on desktop.
+- **Label:** 16px seal caption and 14px footer; secondary seal instructions and controls use 13px, reducing to 12px.
 
 ## Layout
-The home surface has a 1440px maximum container with 28px side padding. The header spans the viewport and uses a minimum height of 82px. The desktop hero has 62px top padding and reserves 340px beside its supporting copy for the seal. Primary actions use a wrapping flex row with a 24px gap.
+The home surface has a 1440px maximum container with 28px side padding. The header spans the viewport and uses a minimum height of 82px. The desktop hero uses a 1.45fr / 1fr grid with a 48px gap and 48px 20px 56px padding. Its seal column has a 360px canvas and independent padding for the caption and controls. Primary actions use a wrapping flex row with a 16px gap.
 
-Project summaries form three equal columns with a 24px gap. At 900px and below they stack, navigation wraps onto its own row, and the seal moves into normal flow below the actions. At 480px and below the home gutters are 22px. Interior pages have a 1080px container, 40px side padding, and a 76ch prose measure. The 1200px threshold reduces typography and seal width; 1500px adjusts the wide hero.
+Project summaries form three equal columns with a 24px gap. At 900px and below they stack, navigation wraps onto its own row, and the seal moves into normal flow below the actions. At 480px and below the home gutters are 22px. Interior pages have a 1080px container, 40px side padding, and a 76ch prose measure. The 1200px threshold reduces typography and grid gap; the 900px threshold stacks the hero. The mobile canvas is 300px high and the camera adapts to keep the animated silhouette inside its bounds.
 
 ## Elevation & Depth
 Most depth comes from borders and translucent white card surfaces. Cards do not lift on hover. The procedural seal receives directional and hemisphere lighting, a soft contact shadow, and a fine procedural bump texture.
 
-**Shadow Vocabulary:** `0 4px 14px #1b4a8d1f` appears on filled button hover. The Three.js ground shadow uses opacity `0.13`.
+**Shadow Vocabulary:** `0 4px 14px #1b4a8d1f` appears on filled button hover. The seal uses a soft runtime radial contact shadow whose scale and opacity follow its hop.
 
 ## Shapes
-Buttons have 8px corners, project cards 12px, icon tiles 9px, and seal controls 6px. Cards and dividers use 1px outlines; primary buttons use 1.5px borders. Line icons are inline SVG with rounded caps and joins. The seal uses rounded procedural ellipsoids, whisker curves, and surface spots.
+Buttons have 8px corners, project cards 12px, icon tiles 9px, and seal controls 8px. Cards and dividers use 1px outlines; primary buttons use 1.5px borders. Line icons are inline SVG with rounded caps and joins. The seal uses one continuous bottom-heavy body mesh, small flippers, glossy eyes, pink cheeks, and stitched smile and whisker curves.
 
 ## Components
 **Primary action — clear and substantial.** Blue fill, white bold text, 62px minimum desktop height, 12px 28px padding, and an optional outlined SVG icon. Hover darkens to `#0756af` with the ambient shadow.
@@ -123,7 +123,7 @@ Buttons have 8px corners, project cards 12px, icon tiles 9px, and seal controls 
 
 **Project card — readable work summary.** A pale icon tile precedes a bold title, description, contribution, and bottom-aligned text link. Background is `#ffffff66`; border uses Quiet Outline. The link gains an underline on hover.
 
-**Seal exhibit — a small interactive companion.** A transparent 340px-wide stage, 245px desktop height, caption, and two outlined controls. Drag or arrow keys rotate; tap, Enter, Space, or Say hello greets. Pause motion suspends idle animation. Reduced motion starts paused; greeting toggles a static flipper pose when paused. Motion stops offscreen and in hidden tabs. WebGL failure shows readable fallback text and disables controls; JavaScript-disabled visitors receive explanatory text.
+**Seal exhibit — a plush coding showcase.** A dedicated responsive hero column with a transparent 360px desktop stage, caption, three 44px-minimum controls, and a How it works link. Drag or arrow keys rotate; Home resets the view; tap, Enter, Space, or Say hello waves; H, double-tap, or Happy hop triggers a decaying bounce with squash and stretch. Reduced motion starts paused and offers static greeting and happy poses. Motion stops offscreen and in hidden tabs. WebGL failure shows readable fallback text and disables all three controls; JavaScript-disabled visitors receive explanatory text.
 
 Links, buttons, and canvas use a 3px `#165bc4` focus outline with 5px offset. Disabled buttons have half opacity and the default cursor. Buttons retain native pressed feedback; the canvas changes from grab to grabbing while active. No form or error-input component exists.
 

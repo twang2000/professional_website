@@ -51,7 +51,9 @@ summary: Backend tools, Linux systems automation, and distributed systems—with
 
 <section class="case-study" id="harbor-seal">
 <h2>A small browser experiment</h2>
-<p>The harbor seal on the home page is an original procedural Three.js model: rounded geometry, surface spots, curved whiskers, lighting, a blink cycle, pointer tracking, and a waving flipper. Drag or use the arrow keys to turn it; say hello to trigger a wave.</p>
-<p>The model uses local assets, pauses when offscreen, and respects reduced-motion preferences. It is a playful coding study alongside the systems work.</p>
+<p>The plush seal on the home page is built in Three.js from procedural geometry: one continuous, bottom-heavy body, glossy eyes, stitched facial curves, pink cheeks, and small flippers. Its proportions follow a soft toy rather than a realistic animal.</p>
+<p>Pointer tracking uses damped interpolation. The happy hop combines a decaying bounce with squash and stretch, while a separate action controls the wave. Drag or use the arrow keys to rotate; Home faces forward, Enter waves, and H triggers a hop.</p>
+<p>Camera framing adapts to the available width so the flippers and hops have room to move. Rendering stops offscreen and in hidden tabs. Reduced motion starts with a still model and offers static greeting and happy poses instead of automatic animation.</p>
+<p><a href="https://github.com/twang2000/professional_website/blob/main/assets/js/seal.js">Read the Three.js source</a></p>
 <p><a href="{{ '/' | relative_url }}">Meet the seal</a></p>
 </section>

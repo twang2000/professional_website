@@ -66,41 +66,26 @@ async function start() {
 
   const bounceRoot = new T.Group(); scene.add(bounceRoot);
   const pup = new T.Group(); bounceRoot.add(pup);
-  // Length runs from the nose toward the tail, along Z. Width stays natural.
-  const anatomy = new T.Group(); anatomy.position.z = 1.05; pup.add(anatomy);
-  const torsoProfile = new T.SplineCurve([
-    new T.Vector2(0, -3.35), new T.Vector2(.16, -3.20),
-    new T.Vector2(.32, -2.85), new T.Vector2(.53, -2.40),
-    new T.Vector2(.74, -1.80), new T.Vector2(.88, -1.10),
-    new T.Vector2(.91, -.45), new T.Vector2(.80, .12),
-    new T.Vector2(.49, .53), new T.Vector2(0, .72)
-  ]);
-  const torsoGeometry = new T.LatheGeometry(torsoProfile.getPoints(100), 80);
-  torsoGeometry.rotateX(Math.PI / 2);
-  torsoGeometry.scale(1, .78, 1);
-  const torsoVertices = torsoGeometry.attributes.position;
-  for (let i = 0; i < torsoVertices.count; i++) {
-    const taper = T.MathUtils.clamp((-torsoVertices.getZ(i) - .6) / 2.75, 0, 1);
-    torsoVertices.setY(i, torsoVertices.getY(i) - .5 * taper * taper);
-  }
-  torsoGeometry.computeVertexNormals();
-  const torso = new T.Mesh(torsoGeometry, fur);
-  torso.position.y = -.19; anatomy.add(torso);
+  // One continuous plush surface: extend the original head backward into a body.
+  const anatomy = new T.Group(); anatomy.position.set(0, 0, 1.1); pup.add(anatomy);
   const headRoot = new T.Group();
-  headRoot.position.set(0, -.08, .72);
-  headRoot.rotation.y = .9; headRoot.scale.setScalar(.9); anatomy.add(headRoot);
-  // Keep the reference's round plush head and expressive face intact.
+  headRoot.position.y = -.08;
+  headRoot.scale.setScalar(.9); anatomy.add(headRoot);
   const plushGeometry = new T.SphereGeometry(1, 80, 64);
   const positions = plushGeometry.attributes.position;
   for (let i = 0; i < positions.count; i++) {
     const y = positions.getY(i);
     const fullness = 1 - y * .12;
+    const z = positions.getZ(i);
+    // Leave the face hemisphere untouched; smoothly lengthen the rear hemisphere.
+    // Zero slope at the join avoids a neck, overlap, or separate torso silhouette.
+    const bodyZ = z < 0 ? z - 3.1 * z * z : z;
     positions.setXYZ(i, positions.getX(i) * 1.22 * fullness,
       y < -.8 ? -.896 + (y + .8) * .28 : y * 1.12,
-      positions.getZ(i) * .94 * fullness);
+      bodyZ * .94 * fullness);
   }
   plushGeometry.computeVertexNormals();
-  const head = new T.Mesh(plushGeometry, fur); head.position.y = .03; headRoot.add(head);
+  const body = new T.Mesh(plushGeometry, fur); body.position.y = .03; headRoot.add(body);
   const face = new T.Group(); face.position.y = .03; headRoot.add(face);
   const eyes = [];
   for (const side of [-1, 1]) {
@@ -131,14 +116,14 @@ async function start() {
 
   const flippers = [];
   for (const side of [-1, 1]) {
-    const pivot = new T.Group(); pivot.position.set(side * .82, -.68, .05); anatomy.add(pivot);
+    const pivot = new T.Group(); pivot.position.set(side * 1.04, -.72, -.10); headRoot.add(pivot);
     const flipper = oval(pivot, fur, [side * .24, -.015, .08], [.43, .16, .28]);
     flipper.rotation.z = side * .18;
     flipper.rotation.y = side * .38;
     flippers.push(pivot);
   }
   for (const side of [-1, 1]) {
-    const tail = oval(anatomy, fur, [side * .20, -.72, -3.42], [.30, .13, .50]);
+    const tail = oval(headRoot, fur, [side * .20, -.20, -3.72], [.30, .13, .50]);
     tail.rotation.y = side * .4;
   }
   // Soft contact shadow, generated at runtime; never a hard-edged block under the pup.
@@ -219,6 +204,6 @@ async function start() {
   });
   window.addEventListener('pageshow',()=>{if(!disposed){last=0;requestDraw();}});
   fallback.hidden=true;for(const button of [waveButton,hopButton,motionButton])button.disabled=false;
-  stage.dataset.status='ready';stage.dataset.bodyShape='longitudinal';controls();resize();requestDraw();
+  stage.dataset.status='ready';stage.dataset.bodyShape='continuous';controls();resize();requestDraw();
 }
 if(canvas)start().catch(unavailable);

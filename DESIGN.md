@@ -112,7 +112,7 @@ Most depth comes from borders and translucent white card surfaces. Cards do not 
 **Shadow Vocabulary:** `0 4px 14px #1b4a8d1f` appears on filled button hover. The seal uses a soft runtime radial contact shadow whose scale and opacity follow its hop.
 
 ## Shapes
-Buttons have 8px corners, project cards 12px, icon tiles 9px, and seal controls 8px. Cards and dividers use 1px outlines; primary buttons use 1.5px borders. Line icons are inline SVG with rounded caps and joins. The seal uses a round plush head, a long tapered torso running toward the tail, and paired front and rear flippers, glossy eyes, pink cheeks, and stitched smile and whisker curves.
+Buttons have 8px corners, project cards 12px, icon tiles 9px, and seal controls 8px. Cards and dividers use 1px outlines; primary buttons use 1.5px borders. Line icons are inline SVG with rounded caps and joins. The seal uses one continuous plush head-and-body surface elongated toward the tail, and paired front and rear flippers, glossy eyes, pink cheeks, and stitched smile and whisker curves.
 
 ## Components
 **Primary action — clear and substantial.** Blue fill, white bold text, 62px minimum desktop height, 12px 28px padding, and an optional outlined SVG icon. Hover darkens to `#0756af` with the ambient shadow.
@@ -138,4 +138,4 @@ Links, buttons, and canvas use a 3px `#165bc4` focus outline with 5px offset. Di
 - **Don’t** replace the procedural seal with shipping raster artwork.
 - **Don’t** introduce unsupported project claims or simulated product screenshots.
 
-The seal keeps natural width and facial proportions. A tapered lathed torso extends behind the head along the nose-to-tail axis, with the rear centerline descending into paired hind flippers. A three-quarter camera view makes the body length visible. The stage is 360px high on desktop/tablet,350px on compact desktops, and300px on phones.
+The seal keeps natural width and facial proportions. The original rounded head mesh extends smoothly backward along the nose-to-tail axis into a single continuous body, ending in paired hind flippers. There is no separate torso or neck. A three-quarter camera view makes the body length visible. The stage is 360px high on desktop/tablet,350px on compact desktops, and300px on phones.

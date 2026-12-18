@@ -143,7 +143,7 @@ summary: Systems engineering, internal tools, applied AI, mobile applications, d
 
 <section class="case-study" id="harbor-seal">
 <h2>A small browser experiment</h2>
-<p>The plush seal on the home page is built in Three.js from procedural geometry: a round plush head, a long tapered torso, glossy eyes, stitched facial curves, pink cheeks, and paired front and rear flippers. The body extends from the head toward the tail and is shown from a three-quarter view.</p>
+<p>The plush seal on the home page is built in Three.js from procedural geometry: a single rounded plush surface elongated from head to tail, glossy eyes, stitched facial curves, pink cheeks, and paired front and rear flippers. The original head geometry extends smoothly backward into the body and is shown from a three-quarter view.</p>
 <p>Pointer tracking uses damped interpolation. The happy hop combines a decaying bounce with squash and stretch, while a separate action controls the wave. Drag or use the arrow keys to rotate; Home faces forward, Enter waves, and H triggers a hop.</p>
 <p>Camera framing adapts to the available width so the flippers and hops have room to move. Rendering stops offscreen and in hidden tabs. Reduced motion starts with a still model and offers static greeting and happy poses instead of automatic animation.</p>
 <p><a href="https://github.com/twang2000/professional_website/blob/main/assets/js/seal.js">Read the Three.js source</a></p>

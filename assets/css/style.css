@@ -46,3 +46,5 @@
 .seal-floor{position:absolute;left:0;right:0;bottom:0;height:55px;background:linear-gradient(180deg,#ccddeb,#e0ebf6);clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 100%,0 100%)}
 .seal-floor::before{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:#a7bdd5}
 .seal-stage canvas{position:relative;z-index:1}
+
+@media(max-width:360px){.site-nav{font-size:14px;gap:4px}}

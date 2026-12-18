@@ -1,4 +1,4 @@
-import {containPlay, stepPlay} from './seal-physics.js?v=seal-spin8';
+import {containPlay, stepPlay} from './seal-physics.js?v=seal-room10';
 // A procedural plush seal: modeled, lit, and animated locally with Three.js.
 const SQUISH = 1.3;
 const canvas = document.querySelector('#seal-canvas');
@@ -150,6 +150,32 @@ async function start() {
     const tail = oval(headRoot, fur, [side * .20, -.30, -2.15], [.30, .13, .50]);
     tail.rotation.y = side * .4;
   }
+  // Sample the body and flippers for pose-aware screen-space room contacts.
+  const contactMeshes = [];
+  pup.traverse(mesh => {if(mesh.isMesh && (mesh.material===fur || mesh===body))contactMeshes.push(mesh);});
+  const contactPoint = new T.Vector3();
+  let roomWidth=1, roomHeight=1, floorLine=0;
+  function updateRoomBounds(hopHeight=0) {
+    const savedHeight=bounceRoot.position.y;
+    bounceRoot.position.y-=hopHeight;
+    playRoot.position.set(0,0,0);playRoot.updateWorldMatrix(true,true);
+    let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+    for(const mesh of contactMeshes){
+      const vertices=mesh.geometry.attributes.position;
+      // About 400 samples total; no per-frame geometry allocations.
+      const stride=mesh===body?24:64;
+      for(let i=0;i<vertices.count;i+=stride){
+        contactPoint.fromBufferAttribute(vertices,i).applyMatrix4(mesh.matrixWorld).project(camera);
+        const x=contactPoint.x*roomWidth/2,y=contactPoint.y*roomHeight/2;
+        minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
+      }
+    }
+    bounceRoot.position.y=savedHeight;
+    const left=-roomWidth/2+22-minX+3,right=roomWidth/2-22-maxX-3;
+    const bottom=floorLine-minY+1;
+    const top=roomHeight/2-18-maxY-Math.max(0,hopHeight/worldPerPixel);
+    play.bounds={left:Math.min(left,right),right:Math.max(left,right),bottom,top:Math.max(bottom,top)};
+  }
   // Soft contact shadow, generated at runtime; never a hard-edged block under the pup.
   const shadowCanvas = document.createElement('canvas'); shadowCanvas.width = shadowCanvas.height = 128;
   const shadowContext = shadowCanvas.getContext('2d');
@@ -199,18 +225,26 @@ async function start() {
     for (const eye of eyes) eye.scale.y = blink;
     flippers[0].rotation.z = paused ? 0 : Math.sin(time*1.8)*.07;
     flippers[1].rotation.z = -activeWave*(.7+Math.sin(time*12)*.45);
+    updateRoomBounds(height);
+    if (!initialized) {play.y=play.bounds.bottom;initialized=true;}
+    if(play.x<play.bounds.left||play.x>play.bounds.right||play.y<play.bounds.bottom||play.y>play.bounds.top){
+      if(!paused&&!drag){
+        const impact=stepPlay(play,0);
+        if(impact>25)jellyVelocity=Math.min(3,jellyVelocity+impact/220);
+      }else containPlay(play);
+    }
     playRoot.position.copy(screenRight).multiplyScalar(play.x * worldPerPixel)
       .addScaledVector(screenUp, play.y * worldPerPixel);
     const lift = Math.max(0, play.y - play.bounds.bottom) * worldPerPixel + height;
     shadow.position.copy(screenRight).multiplyScalar(play.x * worldPerPixel)
-      .addScaledVector(screenUp, play.bounds.bottom * worldPerPixel);
-    shadow.position.y -= .745;
+      .addScaledVector(screenUp, (floorLine-7) * worldPerPixel);
     shadow.scale.setScalar(Math.max(.55, 1-lift*.12));
     shadow.material.opacity = Math.max(.18, 1-lift*.3);
     const playX=play.x.toFixed(1),playY=play.y.toFixed(1);
     if(stage.dataset.playX!==playX)stage.dataset.playX=playX;
     if(stage.dataset.playY!==playY)stage.dataset.playY=playY;
     stage.dataset.yaw=play.yaw.toFixed(2);stage.dataset.tilt=play.angle.toFixed(2);
+    stage.dataset.floorGap=Math.max(0,play.y-play.bounds.bottom).toFixed(1);
     renderer.render(scene,camera);
     if (!paused&&visible&&!document.hidden) frame = requestAnimationFrame(draw);
   }
@@ -225,12 +259,9 @@ async function start() {
       screenRight.setFromMatrixColumn(camera.matrixWorld,0);
       screenUp.setFromMatrixColumn(camera.matrixWorld,1);
       worldPerPixel=2*distance*Math.tan(T.MathUtils.degToRad(camera.fov/2))/height;
-      // Project a conservative full-turn envelope, including the hop and jelly ripple.
-      const halfWidth=2.1/worldPerPixel, halfHeight=1.85/worldPerPixel;
-      const horizontal=Math.max(0,width/2-18-halfWidth);
-      const vertical=Math.max(0,height/2-18-halfHeight);
-      play.bounds={left:-horizontal,right:horizontal,bottom:-vertical,top:vertical};
+      roomWidth=width;roomHeight=height;floorLine=-height/2+55;
       play.gravity=height*2.4;
+      updateRoomBounds();
       if(!initialized){play.y=play.bounds.bottom;initialized=true;}
       containPlay(play); requestDraw();
     }

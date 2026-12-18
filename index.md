@@ -15,6 +15,7 @@ description: Tuan Wang builds Python automation, full-stack tools, Linux infrast
 </div></div></div>
 <figure class="seal-exhibit" aria-labelledby="seal-caption">
 <div class="seal-stage" id="seal-stage">
+<div class="seal-room" aria-hidden="true"><div class="seal-wall seal-wall-left"></div><div class="seal-wall seal-wall-right"></div><div class="seal-floor"></div></div>
 <canvas id="seal-canvas" tabindex="0" role="img" aria-label="Interactive plush baby seal in a play box. Grab and drag to move and spin, then release for a gentle bounce. Arrow keys move, Shift plus left or right rotates, Enter waves, H hops, and Home or Escape resets." aria-describedby="seal-caption"></canvas>
 <p id="seal-fallback" class="seal-fallback">A little harbor seal lives here when 3D is available.</p>
 </div>
@@ -33,4 +34,4 @@ description: Tuan Wang builds Python automation, full-stack tools, Linux infrast
 <article class="project-card"><div class="project-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="3"/><circle cx="4" cy="19" r="3"/><circle cx="20" cy="19" r="3"/><path d="m10 7-5 9m9-9 5 9M7 19h10"/></svg><h3>Distributed file sharing</h3></div><p>A team project building a distributed file sharing system with Python, aioquic, and Docker.</p><p><strong>Role:</strong> Contributed QA, networking, and Docker.</p><a href="{{ '/projects/#distributed-file-sharing' | relative_url }}">View project <span aria-hidden="true">→</span><span class="sr-only">: Distributed file sharing</span></a></article>
 </div><p class="project-more">More work: <a href="{{ '/projects/#ai-mobile' | relative_url }}">AI and mobile apps</a> · <a href="{{ '/projects/#data-research' | relative_url }}">Data and research</a> · <a href="{{ '/projects/#security-scheduling' | relative_url }}">Security and scheduling</a>.</p></section>
 <section class="home-close"><div><h2>Let’s build something useful.</h2><p>Available for full-time work now, with nationwide relocation and on-site availability. No sponsorship required.</p></div><a class="button button-outline" href="mailto:tuanwang1@gmail.com">Get in touch <span aria-hidden="true">→</span></a></section>
-<script type="module" src="{{ '/assets/js/seal.js?v=seal-belly9' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/seal.js?v=seal-room10' | relative_url }}"></script>

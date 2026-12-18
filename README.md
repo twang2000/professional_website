@@ -12,7 +12,7 @@ Install Ruby and Bundler, then run `bundle install` and `bundle exec jekyll serv
 
 ## Interactive harbor seal
 
-`assets/js/seal.js` defines an original procedural Three.js model. Its soft play box supports grabbing and dragging, bounded release momentum, gravity, rotational inertia, off-center grab torque, gentle wall bounces, spring-driven jelly jiggles, keyboard movement and rotation, a wave, reset, pause/play, reduced motion, and a WebGL fallback. Animation stops offscreen and in hidden tabs. Three.js 0.187.0 is vendored under `assets/vendor` with its MIT license. Sarala is self-hosted under `assets/fonts` with its OFL license. No runtime CDN requests are required.
+`assets/js/seal.js` defines an original procedural Three.js model. Its soft play box has visible side walls and a floor, with pose-aware projected body/flipper contacts. It supports grabbing and dragging, bounded release momentum, gravity, rotational inertia, off-center grab torque, gentle wall bounces, spring-driven jelly jiggles, keyboard movement and rotation, a wave, reset, pause/play, reduced motion, and a WebGL fallback. Animation stops offscreen and in hidden tabs. Three.js 0.187.0 is vendored under `assets/vendor` with its MIT license. Sarala is self-hosted under `assets/fonts` with its OFL license. No runtime CDN requests are required.
 
 ## Resume
 

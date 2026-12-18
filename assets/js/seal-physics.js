@@ -14,11 +14,15 @@ export function stepPlay(play, seconds) {
     play.x += play.vx * dt;
     play.y += play.vy * dt;
     if (play.x < b.left || play.x > b.right) {
-      impact = Math.max(impact, Math.abs(play.vx));
+      const normal=play.x<b.left?1:-1;
+      const incoming=Math.max(0,-play.vx*normal);
+      impact = Math.max(impact, incoming);
       play.x = Math.max(b.left, Math.min(b.right, play.x));
-      play.angularVelocity += play.vy * (play.x === b.left ? .004 : -.004);
-      play.yawVelocity += play.vx * .003;
-      play.vx *= -.38;
+      if(incoming>0){
+        play.angularVelocity += play.vy * normal * .004;
+        play.yawVelocity += play.vx * .003;
+        play.vx = incoming * normal * .38;
+      }
     }
     if (play.y > b.top) {
       impact = Math.max(impact, Math.abs(play.vy));
@@ -28,7 +32,7 @@ export function stepPlay(play, seconds) {
     if (play.y <= b.bottom) {
       impact = Math.max(impact, Math.abs(play.vy));
       play.y = b.bottom;
-      play.vy = Math.abs(play.vy) < play.gravity * .09 ? 0 : Math.abs(play.vy) * .32;
+      if(play.vy<0)play.vy = Math.abs(play.vy) < play.gravity * .09 ? 0 : Math.abs(play.vy) * .32;
       play.angularVelocity += play.vx * .035 * dt;
       play.angularVelocity += (-24 * play.angle - 8 * play.angularVelocity) * dt;
       play.yawVelocity *= Math.exp(-4 * dt);

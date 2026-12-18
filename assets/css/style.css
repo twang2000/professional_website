@@ -37,3 +37,12 @@
 .seal-about{display:inline-block;margin-top:16px;font-size:13px;line-height:1.5;text-underline-offset:.25em}
 
 .project-more{margin:24px 18px 0;font-size:17px;line-height:1.7}@media(max-width:480px){.project-more{margin-left:4px;margin-right:4px}}
+
+/* The room's 22px walls and 55px floor match the projected collision planes. */
+.seal-room{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.seal-wall{position:absolute;top:0;bottom:0;width:22px;background:linear-gradient(90deg,#b7cce2,#dbe8f5)}
+.seal-wall-left{left:0;clip-path:polygon(0 0,100% 18px,100% calc(100% - 55px),0 100%)}
+.seal-wall-right{right:0;background:linear-gradient(90deg,#d8e5f3,#aabfd6);clip-path:polygon(0 18px,100% 0,100% 100%,0 calc(100% - 55px))}
+.seal-floor{position:absolute;left:0;right:0;bottom:0;height:55px;background:linear-gradient(180deg,#ccddeb,#e0ebf6);clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 100%,0 100%)}
+.seal-floor::before{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:#a7bdd5}
+.seal-stage canvas{position:relative;z-index:1}

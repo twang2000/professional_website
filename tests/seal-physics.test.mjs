@@ -31,3 +31,13 @@ assert.notEqual(impactSpin.angularVelocity,0,'wall contact must transfer torque'
 assert.notEqual(impactSpin.yawVelocity,0,'wall contact must transfer spin');
 
 console.log('Physics passed: bounded throws, angular momentum, collision torque, settling, resize clamping, zero delta.');
+
+// Rotation can move a contact plane inward while the seal is already moving away.
+const departing=create();departing.x=105;departing.vx=-100;departing.vy=0;
+stepPlay(departing,0);
+assert.equal(departing.x,100);
+assert.equal(departing.vx,-100,'pose correction must preserve velocity away from the wall');
+const rising=create();rising.y=-85;rising.vy=100;
+stepPlay(rising,0);
+assert.equal(rising.y,-80);
+assert.equal(rising.vy,100,'pose correction must preserve upward velocity away from the floor');

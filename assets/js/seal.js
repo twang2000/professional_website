@@ -67,7 +67,7 @@ async function start() {
   const bounceRoot = new T.Group(); scene.add(bounceRoot);
   const pup = new T.Group(); bounceRoot.add(pup);
   // One continuous plush surface: extend the original head backward into a body.
-  const anatomy = new T.Group(); anatomy.position.set(0, 0, 1.1); pup.add(anatomy);
+  const anatomy = new T.Group(); anatomy.position.set(0, 0, .55); pup.add(anatomy);
   const headRoot = new T.Group();
   headRoot.position.y = -.08;
   headRoot.scale.setScalar(.9); anatomy.add(headRoot);
@@ -79,13 +79,32 @@ async function start() {
     const z = positions.getZ(i);
     // Leave the face hemisphere untouched; smoothly lengthen the rear hemisphere.
     // Zero slope at the join avoids a neck, overlap, or separate torso silhouette.
-    const bodyZ = z < 0 ? z - 3.1 * z * z : z;
+    const bodyZ = z < 0 ? z - 1.4 * z * z : z;
     positions.setXYZ(i, positions.getX(i) * 1.22 * fullness,
-      y < -.8 ? -.896 + (y + .8) * .28 : y * 1.12,
+      Math.max(-.76, y * 1.12),
       bodyZ * .94 * fullness);
   }
   plushGeometry.computeVertexNormals();
-  const body = new T.Mesh(plushGeometry, fur); body.position.y = .03; headRoot.add(body);
+  // A damped spring drives a small traveling wobble in the rear of the body.
+  // The face and flat contact patch stay stable; this is a soft-body visual effect.
+  const jellyUniform = {value: 0};
+  const jellyPhase = {value: 0};
+  const bodyFur = fur.clone();
+  bodyFur.onBeforeCompile = shader => {
+    shader.uniforms.jellyAmount = jellyUniform;
+    shader.uniforms.jellyPhase = jellyPhase;
+    shader.vertexShader = 'uniform float jellyAmount; uniform float jellyPhase;\n' + shader.vertexShader;
+    shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', `
+      #include <begin_vertex>
+      float rear = smoothstep(0.0, 2.25, -position.z);
+      float contact = smoothstep(-0.76, -0.20, position.y);
+      float ripple = sin(jellyPhase - position.z * 2.8);
+      transformed.x += jellyAmount * rear * contact * ripple;
+      transformed.y += jellyAmount * rear * contact * 0.5 * cos(jellyPhase - position.z * 2.8);
+    `);
+  };
+  bodyFur.customProgramCacheKey = () => 'seal-jelly-v1';
+  const body = new T.Mesh(plushGeometry, bodyFur); body.position.y = .03; headRoot.add(body);
   const face = new T.Group(); face.position.y = .03; headRoot.add(face);
   const eyes = [];
   for (const side of [-1, 1]) {
@@ -116,14 +135,14 @@ async function start() {
 
   const flippers = [];
   for (const side of [-1, 1]) {
-    const pivot = new T.Group(); pivot.position.set(side * 1.04, -.72, -.10); headRoot.add(pivot);
+    const pivot = new T.Group(); pivot.position.set(side * 1.04, -.55, -.10); headRoot.add(pivot);
     const flipper = oval(pivot, fur, [side * .24, -.015, .08], [.43, .16, .28]);
     flipper.rotation.z = side * .18;
     flipper.rotation.y = side * .38;
     flippers.push(pivot);
   }
   for (const side of [-1, 1]) {
-    const tail = oval(headRoot, fur, [side * .20, -.20, -3.72], [.30, .13, .50]);
+    const tail = oval(headRoot, fur, [side * .20, -.30, -2.15], [.30, .13, .50]);
     tail.rotation.y = side * .4;
   }
   // Soft contact shadow, generated at runtime; never a hard-edged block under the pup.
@@ -133,21 +152,30 @@ async function start() {
   gradient.addColorStop(0, 'rgba(59,77,105,.30)'); gradient.addColorStop(.55, 'rgba(59,77,105,.12)'); gradient.addColorStop(1, 'rgba(59,77,105,0)');
   shadowContext.fillStyle = gradient; shadowContext.fillRect(0,0,128,128);
   const shadowTexture = new T.CanvasTexture(shadowCanvas);
-  const shadow = new T.Mesh(new T.PlaneGeometry(4.5,7), new T.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false}));
-  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -.96; scene.add(shadow);
+  const shadow = new T.Mesh(new T.PlaneGeometry(4.5,5), new T.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false}));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -.745; scene.add(shadow);
+  let jelly = 0, jellyVelocity = 0;
   let rotation = 0, gazeX = 0, gazeY = 0, drag = null, wave = 0, hop = 0, time = 0, last = 0, staticWave = false, staticHop = false;
   function draw(now = 0) {
     frame = 0; if (disposed) return;
     const dt = last ? Math.min((now-last)/1000, .04) : 0; last = now;
     if (!paused) { time += dt; wave = Math.max(0, wave-dt); hop = Math.max(0, hop-dt); }
+    if (!paused) {
+      // Semi-implicit integration of a damped spring, excited by interaction.
+      jellyVelocity += (-38 * jelly - 6.5 * jellyVelocity) * dt;
+      jelly += jellyVelocity * dt;
+    }
+    jellyUniform.value = paused ? 0 : jelly * .3;
+    jellyPhase.value = time * 8;
     const activeWave = paused ? (staticWave ? .9 : 0) : wave > 0 ? Math.sin(Math.min(wave, .3)/.3*Math.PI/2) : 0;
     const hopProgress = hop > 0 ? (2.1-hop)/2.1 : 1;
     const hopArc = hop > 0 ? Math.abs(Math.sin(hopProgress*Math.PI*3))*Math.pow(1-hopProgress,.6) : 0;
     const height = paused ? 0 : hopArc*.42;
     const landing = hop > 0 ? Math.cos(hopProgress*Math.PI*6)*.09*(1-hopProgress) : 0;
+    if (!paused && hop > 0) jellyVelocity += landing * dt * 35;
     const stretch = paused ? (staticHop ? .93 : 1) : 1 + Math.sin(time*2)*.012 + height*.15 - landing;
     pup.scale.set(1/Math.sqrt(stretch), stretch, 1/Math.sqrt(stretch));
-    bounceRoot.position.y = height + (stretch-1)*.95;
+    bounceRoot.position.y = height + (stretch-1)*.737;
     pup.rotation.y = paused ? rotation : T.MathUtils.damp(pup.rotation.y, rotation+Math.sin(time*.7)*.055+gazeX*.10, 9, dt);
     pup.rotation.z = paused ? (staticHop ? -.09 : 0) : Math.sin(time*1.6)*.025+Math.sin(time*10)*activeWave*.035;
     face.rotation.y = paused ? 0 : T.MathUtils.damp(face.rotation.y,gazeX*.045,8,dt);
@@ -174,15 +202,15 @@ async function start() {
   const resizeObserver=new ResizeObserver(resize); resizeObserver.observe(stage);
   const intersection=new IntersectionObserver(([entry])=>{ visible=entry.isIntersecting; if(visible){last=0;requestDraw();}else{cancelAnimationFrame(frame);frame=0;} }); intersection.observe(stage);
   function controls() { motionButton.textContent=paused?'Play motion':'Pause motion';hopButton.textContent=paused?'Happy pose':'Happy hop';motionButton.setAttribute('aria-pressed',String(paused));stage.dataset.motion=paused?'paused':'playing'; }
-  function sayHello() { if(paused)staticWave=!staticWave;else wave=2.4;stage.dataset.greeting='hello';requestDraw(); }
-  function happyHop() { if(paused){staticHop=!staticHop;}else{hop=2.1;wave=.8;}stage.dataset.action='hop';requestDraw(); }
+  function sayHello() { if(paused)staticWave=!staticWave;else {wave=2.4;jellyVelocity=1.2;}stage.dataset.greeting='hello';requestDraw(); }
+  function happyHop() { if(paused){staticHop=!staticHop;}else{hop=2.1;wave=.8;jellyVelocity=2.1;}stage.dataset.action='hop';requestDraw(); }
   waveButton.addEventListener('click',sayHello); hopButton.addEventListener('click',happyHop);
   motionButton.addEventListener('click',()=>{paused=!paused;staticWave=staticHop=false;last=0;controls();requestDraw();});
   preference.addEventListener('change',event=>{paused=event.matches;wave=hop=0;staticWave=staticHop=false;controls();requestDraw();});
   canvas.addEventListener('pointerdown',event=>{drag={x:event.clientX,rotation,moved:false};});
   canvas.addEventListener('pointermove',event=>{
     const box=canvas.getBoundingClientRect();gazeX=(event.clientX-box.left)/box.width*2-1;gazeY=(event.clientY-box.top)/box.height*2-1;
-    if(drag){const delta=event.clientX-drag.x;if(Math.abs(delta)>5){drag.moved=true;canvas.setPointerCapture(event.pointerId);}rotation=drag.rotation+delta*.012;}
+    if(drag){const delta=event.clientX-drag.x;if(Math.abs(delta)>5){drag.moved=true;canvas.setPointerCapture(event.pointerId);}rotation=drag.rotation+delta*.012;if(!paused)jellyVelocity=T.MathUtils.clamp(jellyVelocity+delta*.0008,-2,2);}
     requestDraw();
   });
   canvas.addEventListener('pointerup',()=>{if(drag&&!drag.moved)sayHello();drag=null;});

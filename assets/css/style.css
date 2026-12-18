@@ -23,7 +23,7 @@
 .seal-exhibit{position:relative;inset:auto;width:100%;max-width:500px;margin:0 auto;padding:16px 12px 20px;text-align:center}
 .seal-stage{position:relative;width:100%;height:360px;margin-bottom:12px}
 .seal-exhibit figcaption{font-size:16px;font-weight:700;color:var(--ink);line-height:1.5}
-.seal-exhibit figcaption span{display:block;max-width:36ch;margin:8px auto 0;font-size:13px;font-weight:400;line-height:1.6;color:var(--muted)}
+.seal-exhibit figcaption span{display:block;max-width:36ch;margin:0 auto;font-size:13px;font-weight:400;line-height:1.6;color:var(--muted)}
 .seal-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
 .seal-controls button{min-height:44px;padding:9px 14px;font-size:13px;border:1px solid #bdcde0;border-radius:8px;background:#ffffff80;color:#21466e;transition:background .18s ease,border-color .18s ease}
 .seal-controls button:hover{background:#dfecff;border-color:#7fa6d3}

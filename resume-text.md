@@ -4,7 +4,7 @@ title: Printable resume
 permalink: /resume-text/
 summary: A concise text version for reading and copying. Download the print-ready PDF for the one-page layout.
 ---
-<div class="download-actions"><a class="button" href="{{ '/assets/documents/Tuan_Wang_Resume_Print.pdf' | relative_url }}">Download one-page print PDF</a><a class="button button-outline" href="{{ '/resume/' | relative_url }}">Full experience</a></div>
+<div class="download-actions"><a class="button" href="{{ '/assets/documents/Tuan_Wang_Resume_Print.pdf?v=master-780fc9a58437' | relative_url }}">Download one-page print PDF</a><a class="button button-outline" href="{{ '/resume/' | relative_url }}">Full experience</a></div>
 <div class="resume-document">
 <h2>Tuan Wang</h2>
 <p>San Jose, California | <a href="tel:+16693332607">669-333-2607</a> | <a href="mailto:tuanwang1@gmail.com">tuanwang1@gmail.com</a></p>

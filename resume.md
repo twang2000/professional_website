@@ -4,7 +4,7 @@ title: Resume
 permalink: /resume/
 summary: Software engineer working across Python automation, full-stack tools, Linux infrastructure, and applied AI. MS in Computer Science expected Spring 2027.
 ---
-<div class="download-actions"><a class="button" href="{{ '/assets/documents/Tuan_Wang_Resume.pdf' | relative_url }}">Download resume PDF</a><a class="button button-outline" href="{{ '/assets/documents/Tuan_Wang_Resume_Print.pdf' | relative_url }}">Print-ready PDF</a><a class="button button-outline" href="{{ '/resume-text/' | relative_url }}">Text version</a></div>
+<div class="download-actions"><a class="button" href="{{ '/assets/documents/Tuan_Wang_Resume.pdf?v=master-780fc9a58437' | relative_url }}">Download resume PDF</a><a class="button button-outline" href="{{ '/assets/documents/Tuan_Wang_Resume_Print.pdf?v=master-780fc9a58437' | relative_url }}">Print-ready PDF</a><a class="button button-outline" href="{{ '/resume-text/' | relative_url }}">Text version</a></div>
 Software engineer with experience in Python test automation, full-stack internal tools, Linux infrastructure, network appliance validation, cloud CI/CD, and applied AI applications.
 
 ## Experience

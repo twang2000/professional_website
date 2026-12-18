@@ -16,11 +16,11 @@ Make Tuan's actual software ownership, engineering decisions, and contact inform
 
 ## Positioning
 
-Tuan builds Python backend tools, Linux host automation, network validation infrastructure, and distributed-systems coursework. He was the primary developer of DPDK Wizard and built a traffic-control web application used by approximately 15 QA engineers.
+Tuan builds Python backend tools, Linux host automation, network validation infrastructure, and distributed-systems coursework. His master record also covers full-stack internal tools, AI/mobile projects, IT support, teaching, data analytics, and security coursework.
 
 ## Operating Context
 
-Professional hiring review on desktop and mobile, with resume downloads, technical project reading, GitHub/LinkedIn profile navigation, and email outreach. Current MS graduation is May 2027. Available for full-time work now, nationwide relocation and on-site work, without sponsorship.
+Professional hiring review on desktop and mobile, with resume downloads, technical project reading, GitHub/LinkedIn profile navigation, and email outreach. Current source of truth is ../MASTER_RESUME.md; expected MS graduation is Spring 2027. Available for full-time work now, nationwide relocation and on-site work, without sponsorship.
 
 ## Capabilities and Constraints
 
@@ -37,9 +37,9 @@ The user requested a substantial redesign, preserving existing pages and useful 
 
 ## Evidence on Hand
 
-- Current resume at `../output/Tuan_Wang_Software_Engineer_Resume_Classic.pdf` and interview evidence at `../working/resume_interview_2026-12-17.md`.
-- GateSpeed Lead Engineer, May 2026-present: DPDK Wizard (.NET/Avalonia, Python, Go); hardware discovery, fleet orchestration, signature verification, rollback, audit logging, CI; six-node lab, 30+ scenarios and documented defects.
-- cPacket SDET, September 2022-January 2025: 100+ Python scripts, 600+ refactored tests, three Flask internal tools; approximately 15 QA users confirmed for TrafficGen.
+- Website content and downloadable summaries are curated from ../MASTER_RESUME.md. Internal evidence registers and unresolved claims are not public website copy.
+- GateSpeed Consulting Engineer, May 2026-present: DPDK Wizard (.NET/Avalonia, Python, Go); hardware discovery, fleet orchestration, signature verification, rollback, audit logging, CI; six-node lab, 30+ scenarios and documented defects.
+- cPacket SDET, September 2022-January 2025: 100+ Python scripts, 600+ refactored tests, three Flask internal tools.
 - Distributed file sharing: three-person Python/aioquic/Docker project; Tuan owned QA, networking, Docker and scripts, with shared design. Chord-style routing, QUIC/TLS, replication, anti-entropy, crash handling. No meaningful throughput benchmark claim.
 - Groundhog: AWS/RabbitMQ traffic-generation competition prototype, third among 20+ teams. cSkynet: Terraform/GitHub Actions AWS/Azure regression prototype.
 - Existing published kickoff post remains historical writing; do not fabricate new authored posts.

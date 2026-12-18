@@ -19,3 +19,5 @@ Install Ruby and Bundler, then run `bundle install` and `bundle exec jekyll serv
 The digital and one-page print PDFs live in `assets/documents`. Update the PDFs and web resume together.
 
 The plush seal follows a supplied soft-toy reference. Happy hop adds a decaying bounce and squash/stretch; paused visitors get static happy and greeting poses. Home resets rotation, Enter waves, and H hops. The How it works link opens the project explanation and source.
+
+Website career content and both one-page PDFs are curated from the workspace MASTER_RESUME.md. Expected graduation is Spring2027 and the GateSpeed title is Consulting Engineer. Internal review notes, source registers, private repository links, and unresolved implementation claims are kept out of the public pages. The current seal length factor is2.5, with adaptive framing and face proportions preserved.

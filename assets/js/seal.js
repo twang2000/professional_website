@@ -6,6 +6,7 @@ const waveButton = document.querySelector('#seal-wave');
 const hopButton = document.querySelector('#seal-hop');
 const motionButton = document.querySelector('#seal-motion');
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
+const SEAL_LENGTH_SCALE = 2.5;
 let paused = preference.matches, visible = true, frame = 0, disposed = false;
 function unavailable() {
   canvas.hidden = true;
@@ -23,7 +24,7 @@ async function start() {
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
   const scene = new T.Scene();
-  const camera = new T.PerspectiveCamera(34, 1, .1, 20);
+  const camera = new T.PerspectiveCamera(34, 1, .1, 60);
   camera.position.set(0, .5, 5.1);
   camera.lookAt(0, .22, 0);
   scene.add(new T.HemisphereLight(0xffffff, 0xb8c9dd, 2.6));
@@ -78,7 +79,7 @@ async function start() {
   }
   plushGeometry.computeVertexNormals();
   const body = new T.Mesh(plushGeometry, fur); body.position.y = .03; pup.add(body);
-  const face = new T.Group(); face.position.y = .03; pup.add(face);
+  const face = new T.Group(); face.position.y = .03; face.scale.x = 1 / SEAL_LENGTH_SCALE; pup.add(face);
   const eyes = [];
   for (const side of [-1, 1]) {
     const eye = new T.Group(); eye.position.set(side * .48, -.12, .875); face.add(eye);
@@ -137,7 +138,7 @@ async function start() {
     const height = paused ? 0 : hopArc*.42;
     const landing = hop > 0 ? Math.cos(hopProgress*Math.PI*6)*.09*(1-hopProgress) : 0;
     const stretch = paused ? (staticHop ? .93 : 1) : 1 + Math.sin(time*2)*.012 + height*.15 - landing;
-    pup.scale.set(1/Math.sqrt(stretch), stretch, 1/Math.sqrt(stretch));
+    pup.scale.set(SEAL_LENGTH_SCALE/Math.sqrt(stretch), stretch, 1/Math.sqrt(stretch));
     bounceRoot.position.y = height + (stretch-1)*.95;
     pup.rotation.y = paused ? rotation : T.MathUtils.damp(pup.rotation.y, rotation+Math.sin(time*.7)*.055+gazeX*.10, 9, dt);
     pup.rotation.z = paused ? (staticHop ? -.09 : 0) : Math.sin(time*1.6)*.025+Math.sin(time*10)*activeWave*.035;
@@ -153,7 +154,7 @@ async function start() {
     if (!paused&&visible&&!document.hidden) frame = requestAnimationFrame(draw);
   }
   function requestDraw() { if (!frame&&!disposed&&visible&&!document.hidden) frame=requestAnimationFrame(draw); }
-  function resize() { const {width,height}=stage.getBoundingClientRect(); if(width&&height){ renderer.setSize(width,height,false); camera.aspect=width/height;camera.position.z=Math.max(5.1,6.1/camera.aspect);camera.lookAt(0,.22,0);camera.updateProjectionMatrix();requestDraw(); } }
+  function resize() { const {width,height}=stage.getBoundingClientRect(); if(width&&height){ renderer.setSize(width,height,false); camera.aspect=width/height;camera.position.z=Math.max(5.1,6.1*SEAL_LENGTH_SCALE/camera.aspect);camera.lookAt(0,.22,0);camera.updateProjectionMatrix();requestDraw(); } }
   const resizeObserver=new ResizeObserver(resize); resizeObserver.observe(stage);
   const intersection=new IntersectionObserver(([entry])=>{ visible=entry.isIntersecting; if(visible){last=0;requestDraw();}else{cancelAnimationFrame(frame);frame=0;} }); intersection.observe(stage);
   function controls() { motionButton.textContent=paused?'Play motion':'Pause motion';hopButton.textContent=paused?'Happy pose':'Happy hop';motionButton.setAttribute('aria-pressed',String(paused));stage.dataset.motion=paused?'paused':'playing'; }
@@ -187,6 +188,6 @@ async function start() {
   });
   window.addEventListener('pageshow',()=>{if(!disposed){last=0;requestDraw();}});
   fallback.hidden=true;for(const button of [waveButton,hopButton,motionButton])button.disabled=false;
-  stage.dataset.status='ready';controls();resize();requestDraw();
+  stage.dataset.status='ready';stage.dataset.lengthScale=String(SEAL_LENGTH_SCALE);controls();resize();requestDraw();
 }
 if(canvas)start().catch(unavailable);

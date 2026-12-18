@@ -1,76 +1,28 @@
 ---
 layout: page
-title: Printable Resume
+title: Printable resume
 permalink: /resume-text/
-ticket_id: QA-RES-PRINT
-ticket_type: Recruiter Handoff
-status: Pass
-priority: High
-component: One-Page Resume
-owner: Tuan Wang
-review_target: ATS copy, recruiter handoff, and browser print
-summary: Compact resume version optimized for printing, copying, and quick recruiter review.
-objective: Provide a plain, structured resume route that keeps the portfolio theme but remains easy to print or hand off.
-checks:
-  - Verify target role and contact information appear first.
-  - Confirm experience bullets include measurable outcomes.
-  - Confirm skills are grouped by screening category.
-evidence:
-  - One-page web resume route exists.
-  - Print CSS removes navigation and visual chrome.
+summary: A text version for easy reading and copying. The print-ready PDF is the one-page version.
 ---
-<section class="resume-document">
-  <section>
-    <h2>Tuan Wang</h2>
-    <p>SDET | Python Automation | Network Systems Validation | QA Tooling</p>
-    <p>San Jose, CA | <a href="mailto:tuanwang1@gmail.com">tuanwang1@gmail.com</a> | <a href="https://github.com/tuanwang1">github.com/tuanwang1</a></p>
-  </section>
-
-  <section>
-    <h2>Summary</h2>
-    <p>SDET with experience building Python automation, validating network systems, refactoring large automated test suites, and shipping internal QA tools that reduce manual validation overhead.</p>
-  </section>
-
-  <section>
-    <h2>Experience</h2>
-    <h3>cPacket Networks Inc. | Software Development Engineer in Test | Sept 2022 - Jan 2025</h3>
-    <ul>
-      <li>Built 100+ Python automation scripts covering regression, performance, soak, and network validation workflows.</li>
-      <li>Improved overnight automation runs, roughly doubling QA production throughput and test case coverage.</li>
-      <li>Refactored 600+ automated test cases using shared inheritance patterns to reduce duplicated logic and improve maintainability.</li>
-      <li>Built internal QA web tools with Flask, SQLite, Gunicorn, JavaScript, and Ajax for traffic generation, reporting, and system health monitoring.</li>
-      <li>Supported 10-20 QA and development users through tools that reduced manual validation overhead.</li>
-      <li>Validated packet capture appliances, network brokers, APIs, migration workflows, monitoring behavior, and PCAP-based scenarios.</li>
-    </ul>
-
-    <h3>Computer Science Teaching Assistant | Aug 2019 - May 2022</h3>
-    <ul>
-      <li>Supported labs in operating systems, architecture, security, networking, and algorithms.</li>
-      <li>Explained technical concepts, debugged student work, and adapted support for hybrid teaching models.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Project Evidence</h2>
-    <h3>Groundhog | Synthetic Network Traffic Generator</h3>
-    <ul>
-      <li>Built AWS-backed traffic generation workflows using RabbitMQ and Python automation.</li>
-      <li>Supported realistic validation scenarios for load balancers and inline traffic paths.</li>
-      <li>Placed 3rd out of 20+ teams in an internal company competition.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Skills</h2>
-    <p><strong>Automation:</strong> Python, Selenium, pandas, NumPy, Bash, test refactoring, scenario design</p>
-    <p><strong>Networking:</strong> Ethernet, IXIA, tcpreplay, Wireshark, packet capture, PCAP workflows, CCNA</p>
-    <p><strong>Tooling:</strong> Flask, SQLite, Gunicorn, JavaScript, jQuery, Ajax, RabbitMQ</p>
-    <p><strong>Infra:</strong> AWS, Azure, Docker, Terraform, GitHub Actions, Jenkins</p>
-  </section>
-
-  <section>
-    <h2>Education</h2>
-    <p>Santa Clara University | M.S. Computer Science | Sept 2025 - Spring 2027</p>
-    <p>Colgate University | B.A. Computer Science | Aug 2018 - May 2022</p>
-  </section>
-</section>
+<div class="download-actions"><a class="button" href="{{ '/assets/documents/Tuan_Wang_Resume_Print.pdf' | relative_url }}">Download one-page print PDF</a><a class="button button-outline" href="{{ '/resume/' | relative_url }}">Full experience</a></div>
+<div class="resume-document">
+<h2>Tuan Wang</h2>
+<p>Software engineer · Python backend tools · Linux automation · Distributed systems</p>
+<p><a href="mailto:tuanwang1@gmail.com">tuanwang1@gmail.com</a> · <a href="https://github.com/twang2000">github.com/twang2000</a> · <a href="https://www.linkedin.com/in/tuan-wang-11134a170/">LinkedIn</a></p>
+<h2>Summary</h2>
+<p>Software engineer focused on Python backend tools, Linux automation, and distributed systems. Built a DPDK deployment application and internal tools used by approximately 15 QA engineers. MS in Computer Science expected May 2027.</p>
+<h2>Experience</h2>
+<h3>GateSpeed GTX2 · Lead Engineer · May 2026 – present</h3>
+<ul><li>Primary developer of DPDK Wizard: C#/.NET and Avalonia, a privileged Python helper, and Go audit service.</li><li>Automated NIC discovery, NUMA planning, hugepages, driver binding, and SSH fleet orchestration.</li><li>Implemented bundle verification, failed-activation rollback, and durable audit logs.</li><li>Built a six-node validation lab; authored 30+ scenarios and documented 30+ defects.</li></ul>
+<h3>cPacket Networks · SDET · September 2022 – January 2025</h3>
+<ul><li>Developed 100+ Python automation scripts and refactored 600+ automated tests.</li><li>Built three Flask-based tools; Traffic Generator was used by approximately 15 QA engineers.</li><li>Validated network appliances and debugged Linux services, APIs, and packet-capture workflows.</li></ul>
+<p><strong>Additional experience:</strong> IT Technician, KZ Kitchen and Stone · April – August 2025.</p>
+<h2>Projects</h2>
+<p><strong>Distributed file sharing:</strong> QA, networking, Docker, and scripts for a three-person Python/aioquic project with Chord-style routing, QUIC/TLS, replication, and anti-entropy.</p>
+<p><strong>Groundhog:</strong> AWS/RabbitMQ traffic-generation prototype, third among 20+ teams. <strong>cSkynet:</strong> Terraform/GitHub Actions cloud regression prototype.</p>
+<h2>Education</h2>
+<p>Santa Clara University · MS Computer Science · Expected May 2027<br>Colgate University · BA Computer Science · May 2022 · GPA 3.64/4.0</p>
+<h2>Skills</h2>
+<p><strong>Languages:</strong> Python, C, C++, C#, Go, Java, JavaScript, SQL, Bash.<br><strong>Backend/data:</strong> .NET, Flask, REST, GraphQL, SQLite, MySQL, pandas, NumPy.<br><strong>Systems:</strong> Linux, systemd, SSH, KVM/libvirt, DPDK, NUMA, VFIO/IOMMU, Wireshark, IXIA, tcpreplay.<br><strong>Delivery:</strong> AWS, Azure, Docker, Kubernetes, Terraform, GitHub Actions, Git, RabbitMQ.</p>
+<p>Available now · Nationwide relocation · No sponsorship required</p>
+</div>

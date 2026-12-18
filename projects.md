@@ -1,168 +1,57 @@
 ---
 layout: page
-title: Project Evidence
+title: Projects
 permalink: /projects/
-ticket_id: QA-PRJ-003
-nav_id: QA-3
-ticket_type: Case Study Review
-status: Pass
-priority: High
-component: Public Project Record
-owner: Tuan Wang
-review_target: Hiring manager technical follow-up
-summary: Verify that the featured public project demonstrates architecture judgment, test-driven thinking, and measurable outcome.
-objective: Present one flagship project like a proper engineering case study instead of a shallow portfolio tile, with enough detail to show how the system worked and why it mattered.
-checks:
-  - Verify the project starts with an operational problem, not a vague demo description.
-  - Confirm the architecture and technology choices are explicit.
-  - Confirm validation method is described in terms of scenarios and workflows.
-  - Confirm outcome is visible through placement, usefulness, or speed of execution.
-evidence:
-  - AWS-based traffic generation workflow
-  - RabbitMQ-backed orchestration
-  - Scenario-driven network testing use case
-  - 3rd place finish out of 20+ teams
+summary: Backend tools, Linux systems automation, and distributed systems—with the contribution boundaries behind each.
 ---
-<section class="suite-section">
-  <div class="section-heading">
-    <p class="eyebrow">Featured Case Study</p>
-    <h2>Groundhog proves I can build test infrastructure</h2>
-    <p>The strongest public story right now is not a generic CRUD app. It is a testing utility built around realistic network validation needs.</p>
-  </div>
-
-  <div class="step-list">
-    <article class="step-card">
-      <div class="step-card__meta">
-        <span>Step 01</span>
-        <span class="status-pill status-pill--pass">Pass</span>
-      </div>
-      <h3>Verify the project is anchored in a real testing problem.</h3>
-      <p>Groundhog was built to provide on-demand synthetic traffic generation for validation scenarios where realistic traffic patterns are required before release or troubleshooting.</p>
-    </article>
-
-    <article class="step-card">
-      <div class="step-card__meta">
-        <span>Step 02</span>
-        <span class="status-pill status-pill--pass">Pass</span>
-      </div>
-      <h3>Confirm the architecture reflects system-thinking, not just UI polish.</h3>
-      <p>The project combined AWS infrastructure, RabbitMQ, and Python automation flows to queue, trigger, and manage traffic-generation tasks across multiple scenarios.</p>
-    </article>
-
-    <article class="step-card">
-      <div class="step-card__meta">
-        <span>Step 03</span>
-        <span class="status-pill status-pill--pass">Pass</span>
-      </div>
-      <h3>Verify the validation strategy mirrors practical QA use.</h3>
-      <p>The design targeted load balancer and inline-path scenarios, which made the tool useful for repeatable test setup rather than a one-off hackathon demo.</p>
-    </article>
-
-    <article class="step-card">
-      <div class="step-card__meta">
-        <span>Step 04</span>
-        <span class="status-pill status-pill--pass">Pass</span>
-      </div>
-      <h3>Confirm there is a visible outcome worth mentioning.</h3>
-      <p>The project placed third among more than twenty teams in an internal company competition, giving it both technical and comparative signal.</p>
-    </article>
-  </div>
+<section class="case-study" id="dpdk-wizard">
+<h2>DPDK Wizard</h2>
+<p class="role-meta">GateSpeed · Primary developer · C# / .NET / Avalonia / Python / Go</p>
+<h3>The problem</h3>
+<p>Preparing a Linux host for DPDK involves hardware discovery, NUMA planning, hugepages, and driver binding. A configuration mistake can interrupt the management interface or leave a host difficult to recover.</p>
+<h3>What I built</h3>
+<p>An Avalonia desktop application with .NET orchestration, a privileged Python helper for host changes, and a Go audit service. The workflow discovers the host, builds a plan, checks that approved plan before privileged changes, and records operations.</p>
+<p>Fleet orchestration includes SSH host-key enrollment, jump-host access, rollout waves, reboot checks, and smoke-test gates. Release handling includes Ed25519/SHA-256 verification and failed-activation rollback.</p>
+<h3>Validation and scope</h3>
+<p>Built a six-node KVM/libvirt validation lab, authored 30+ scenarios, and documented 30+ defects. These describe lab engineering work; production adoption and performance improvements are not claimed.</p>
 </section>
 
-<section class="suite-section">
-  <div class="section-heading">
-    <p class="eyebrow">Implementation Snapshot</p>
-    <h2>Architecture choices tied to validation needs</h2>
-  </div>
-
-  <div class="tag-grid">
-    <section class="tag-cluster">
-      <h3>Problem framing</h3>
-      <div class="tag-list">
-        <span class="tag">Scenario setup friction</span>
-        <span class="tag">Synthetic traffic demand</span>
-        <span class="tag">Network path validation</span>
-      </div>
-    </section>
-
-    <section class="tag-cluster">
-      <h3>System components</h3>
-      <div class="tag-list">
-        <span class="tag">AWS</span>
-        <span class="tag">RabbitMQ</span>
-        <span class="tag">Python</span>
-        <span class="tag">Automation workflows</span>
-      </div>
-    </section>
-
-    <section class="tag-cluster">
-      <h3>Validation targets</h3>
-      <div class="tag-list">
-        <span class="tag">Load balancer paths</span>
-        <span class="tag">Inline traffic simulation</span>
-        <span class="tag">Repeatable scenario execution</span>
-      </div>
-    </section>
-
-    <section class="tag-cluster">
-      <h3>Outcome</h3>
-      <div class="tag-list">
-        <span class="tag">Faster setup</span>
-        <span class="tag">Scenario flexibility</span>
-        <span class="tag">Hackathon recognition</span>
-      </div>
-    </section>
-  </div>
+<section class="case-study" id="traffic-generator">
+<h2>Traffic Generator</h2>
+<p class="role-meta">cPacket · Developer · Python / Flask / SQLite / Gunicorn / JavaScript</p>
+<h3>The problem</h3>
+<p>QA engineers manually configured IXIA and used fragile SSH-based traffic setup and routing steps. The repeated setup was a useful candidate for a shared interface.</p>
+<h3>What I built</h3>
+<p>A Flask web workflow for selecting traffic inputs and ports, controlling traffic-generation processes, and coordinating host commands. Approximately 15 QA engineers used the tool.</p>
+<p>This was one of three internal applications I built. The others generated Jira/Xray reports through GraphQL, JQL, and pandas, and monitored lab-machine availability through ICMP polling.</p>
 </section>
 
-<section class="suite-section">
-  <div class="section-heading">
-    <p class="eyebrow">Hiring Signal</p>
-    <h2>How this project maps to real QA work</h2>
-    <p>Project evidence matters most when it shows how the candidate thinks under constraints.</p>
-  </div>
-
-  <div class="matrix-grid">
-    <article class="matrix-card">
-      <h3>Problem decomposition</h3>
-      <p>Traffic generation need was translated into reusable scenarios rather than a single hard-coded demo path.</p>
-    </article>
-
-    <article class="matrix-card">
-      <h3>Systems judgment</h3>
-      <p>AWS and RabbitMQ were used to separate orchestration from execution, which fits bursty validation workflows.</p>
-    </article>
-
-    <article class="matrix-card">
-      <h3>QA relevance</h3>
-      <p>The output directly supports repeatable network tests, load-balancer checks, and inline traffic simulation.</p>
-    </article>
-  </div>
+<section class="case-study" id="distributed-file-sharing">
+<h2>Distributed file sharing</h2>
+<p class="role-meta">Santa Clara University · Three-person team · Python / aioquic / Docker</p>
+<h3>The system</h3>
+<p>A distributed file-sharing project with Chord-style routing, QUIC/TLS transport, replication, anti-entropy repair, and crash handling.</p>
+<h3>My contribution</h3>
+<p>I owned QA, networking, Docker, and scripts, with planning and design shared across the team. Validation covered multi-node transfers, joins, departures, and crash recovery, with checks of retrieved file contents.</p>
+<p>The project demonstrates distributed-systems implementation and failure testing. Its small local benchmark is not evidence of a general throughput improvement.</p>
 </section>
 
-<section class="suite-section">
-  <div class="section-heading">
-    <p class="eyebrow">More Evidence Coming</p>
-    <h2>Next case studies that will strengthen the portfolio</h2>
-  </div>
+<section class="case-study" id="groundhog">
+<h2>Groundhog</h2>
+<p class="role-meta">Company competition prototype · AWS / RabbitMQ / Python</p>
+<p>An on-demand traffic-generation prototype for network validation. AWS infrastructure and RabbitMQ separate task orchestration from execution across traffic scenarios, including load-balancer and inline-path testing.</p>
+<p>The prototype placed third among more than twenty teams in a company-wide competition.</p>
+</section>
 
-  <div class="step-list">
-    <article class="step-card">
-      <div class="step-card__meta">
-        <span>Queue 01</span>
-        <span class="status-pill status-pill--queued">Queued</span>
-      </div>
-      <h3>Internal QA web tools</h3>
-      <p>Public-safe breakdowns of the traffic generator, X-ray report generator, and system health monitor would add more evidence of tooling ownership.</p>
-    </article>
+<section class="case-study" id="cskynet">
+<h2>cSkynet</h2>
+<p class="role-meta">Cloud regression prototype · Terraform / GitHub Actions / AWS / Azure</p>
+<p>A workflow to provision cloud instances and execute regression tests, bringing infrastructure setup and test execution into one repeatable process.</p>
+</section>
 
-    <article class="step-card">
-      <div class="step-card__meta">
-        <span>Queue 02</span>
-        <span class="status-pill status-pill--queued">Queued</span>
-      </div>
-      <h3>Automation refactor work</h3>
-      <p>A case study about reducing redundancy across a large test suite would show maintainability thinking and test architecture discipline.</p>
-    </article>
-  </div>
+<section class="case-study" id="harbor-seal">
+<h2>A small browser experiment</h2>
+<p>The harbor seal on the home page is an original procedural Three.js model: rounded geometry, surface spots, curved whiskers, lighting, a blink cycle, pointer tracking, and a waving flipper. Drag or use the arrow keys to turn it; say hello to trigger a wave.</p>
+<p>The model uses local assets, pauses when offscreen, and respects reduced-motion preferences. It is a playful coding study alongside the systems work.</p>
+<p><a href="{{ '/' | relative_url }}">Meet the seal</a></p>
 </section>

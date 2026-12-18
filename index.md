@@ -1,198 +1,34 @@
 ---
 layout: home
-title: SDET for Python Automation and Network Validation
-description: SDET portfolio focused on Python automation, network systems validation, and QA tooling.
-ticket_id: QA-PORT-001
-ticket_type: Sanity Suite
-status: In Progress
-priority: High
-component: Public Portfolio
-owner: Tuan Wang
-review_target: Hiring manager first pass
-summary: SDET focused on Python automation, network systems validation, and QA tooling for teams that need repeatable release confidence.
-objective: This site acts like a hiring sanity suite. It verifies role fit, hard-skill evidence, project judgment, written communication, and contact readiness without forcing a recruiter to decode a generic portfolio.
-acceptance_criteria:
-  - Role scope is obvious from the landing view.
-  - Experience evidence includes measurable automation and validation work.
-  - A project case study shows architecture, testing approach, and outcome.
-  - Writing samples establish technical communication discipline.
-  - Contact options are visible without digging.
-  - Printable resume path exists for recruiter handoff.
-execution_notes:
-  - Styled closer to an editorial knowledge base than a generic developer template.
-  - Jira and QA language is used deliberately so the site feels native to test engineering work.
-  - Open placeholders are surfaced honestly as pending items rather than hidden behind fake links.
-suite_links:
-  - label: Resume Verification
-    url: /resume/
-    status: Pass
-  - label: Project Evidence
-    url: /projects/
-    status: Pass
-  - label: Writing Log
-    url: /blog/
-    status: Baseline
-  - label: Contact Paths
-    url: /contact/
-    status: Needs Input
-  - label: Printable Resume
-    url: /resume-text/
-    status: Pass
+title: Software for backend tools and Linux systems
+description: Tuan Wang builds Python backend tools, Linux automation, and distributed systems. Explore his work, meet an interactive harbor seal, and download his resume.
 ---
-<section class="suite-section">
-  <div class="section-heading">
-    <p class="eyebrow">Recruiter Scan Path</p>
-    <h2>Target role, proof, and next action in one pass</h2>
-    <p>Current job search favors skills proof over vague branding. This page puts role fit first, then backs it with measurable automation work and project evidence.</p>
-  </div>
-
-  <div class="matrix-grid">
-    <article class="matrix-card">
-      <h3>Target role</h3>
-      <p>SDET, QA Automation Engineer, or test-focused software engineer working near networking, infrastructure, systems, or release reliability.</p>
-    </article>
-
-    <article class="matrix-card">
-      <h3>Core proof</h3>
-      <p>100+ Python automation scripts, 600+ refactored tests, 3 internal QA tools, and networking validation experience across packet capture and control workflows.</p>
-    </article>
-
-    <article class="matrix-card">
-      <h3>Best next click</h3>
-      <p>Use Resume Verification for fast screening, Project Evidence for technical depth, or Printable Resume for handoff.</p>
-    </article>
-  </div>
+<section class="hero" aria-labelledby="intro-title">
+<h1 id="intro-title">Tuan Wang</h1>
+<h2>Software for backend tools and Linux systems.</h2>
+<div class="hero-details">
+<p class="hero-copy">Python backend tools, Linux host automation, and distributed systems.<br class="desktop-break"> MS Computer Science expected May 2027, available now.</p>
+<div class="hero-actions">
+<a class="button" href="{{ '/resume/' | relative_url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v6h5M9 12h7M9 16h7"/></svg>View resume</a>
+<a class="button button-outline" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 5-6 7 6 7m10-14 6 7-6 7M14 2l-4 20"/></svg>Explore projects</a>
+</div></div>
+<figure class="seal-exhibit" aria-labelledby="seal-caption">
+<div class="seal-stage" id="seal-stage">
+<canvas id="seal-canvas" tabindex="0" role="img" aria-label="Interactive baby harbor seal. Drag or use left and right arrow keys to rotate; press Enter to wave." aria-describedby="seal-caption"></canvas>
+<p id="seal-fallback" class="seal-fallback">A little harbor seal lives here when 3D is available.</p>
+</div>
+<figcaption id="seal-caption">A little break from backend work.<span>Drag to turn · tap to say hello</span></figcaption>
+<div class="seal-controls"><button id="seal-wave" type="button" disabled>Say hello</button><button id="seal-motion" type="button" aria-pressed="false" disabled>Pause motion</button></div>
+<noscript><p>Enable JavaScript to meet the interactive 3D harbor seal.</p></noscript>
+</figure>
 </section>
-
-<section class="suite-section">
-  <div class="section-heading">
-    <p class="eyebrow">Hiring Evidence</p>
-    <h2>Why I fit SDET and automation roles</h2>
-    <p>Each section proves one hiring signal: role clarity, automation depth, project judgment, writing quality, and contact readiness.</p>
-  </div>
-
-  <div class="step-list">
-    <article class="step-card">
-      <div class="step-card__meta">
-        <span>Step 01</span>
-        <span class="status-pill status-pill--pass">Pass</span>
-      </div>
-      <h3><a href="{{ '/resume/' | relative_url }}">Verify experience record demonstrates SDET ownership and measurable execution.</a></h3>
-      <p>Confirms role focus, automation volume, networking context, internal tooling work, and academic credentials in one structured review.</p>
-    </article>
-
-    <article class="step-card">
-      <div class="step-card__meta">
-        <span>Step 02</span>
-        <span class="status-pill status-pill--pass">Pass</span>
-      </div>
-      <h3><a href="{{ '/projects/' | relative_url }}">Verify project evidence shows systems thinking, not just feature output.</a></h3>
-      <p>The featured case study is framed around operational need, architecture, validation approach, and observed impact.</p>
-    </article>
-
-    <article class="step-card">
-      <div class="step-card__meta">
-        <span>Step 03</span>
-        <span class="status-pill status-pill--baseline">Baseline</span>
-      </div>
-      <h3><a href="{{ '/blog/' | relative_url }}">Verify public writing exists and maps to automation, networking, and reliability themes.</a></h3>
-      <p>The blog is intentionally early-stage, but it establishes a publishing lane for implementation notes and engineering retrospectives.</p>
-    </article>
-
-    <article class="step-card">
-      <div class="step-card__meta">
-        <span>Step 04</span>
-        <span class="status-pill status-pill--needs-input">Needs Input</span>
-      </div>
-      <h3><a href="{{ '/contact/' | relative_url }}">Verify outreach paths exist, and flag the remaining profile links that still need user input.</a></h3>
-      <p>Email and GitHub are ready now. LinkedIn and scheduling links are left as explicit follow-up items instead of broken placeholders.</p>
-    </article>
-  </div>
-</section>
-
-<section class="suite-section">
-  <div class="section-heading">
-    <p class="eyebrow">Observed Signals</p>
-    <h2>Fast proof for a five-minute review</h2>
-    <p>If the goal is quick signal extraction, these are the numbers and credentials worth seeing before deeper inspection.</p>
-  </div>
-
-  <div class="metric-grid">
-    <article class="metric-card">
-      <div class="metric-card__label">Automation Scope</div>
-      <div class="metric-card__value">100+</div>
-      <p>Python automation scripts built to increase coverage, reliability, and repeatability.</p>
-    </article>
-
-    <article class="metric-card">
-      <div class="metric-card__label">Refactoring Reach</div>
-      <div class="metric-card__value">600+</div>
-      <p>Automated test cases reworked to improve maintainability and reduce redundant logic.</p>
-    </article>
-
-    <article class="metric-card">
-      <div class="metric-card__label">Internal Tools</div>
-      <div class="metric-card__value">3</div>
-      <p>QA web applications built to streamline traffic generation, reporting, and system health checks.</p>
-    </article>
-
-    <article class="metric-card">
-      <div class="metric-card__label">Credential Signal</div>
-      <div class="metric-card__value">CCNA</div>
-      <p>Networking fundamentals backed by certification and reinforced by product validation work.</p>
-    </article>
-  </div>
-</section>
-
-<section class="suite-section">
-  <div class="section-heading">
-    <p class="eyebrow">Technical Focus</p>
-    <h2>Where I create testing leverage</h2>
-    <p>The work here is centered on test engineering that sits close to systems behavior, release reliability, and operator tooling.</p>
-  </div>
-
-  <div class="tag-grid">
-    <section class="tag-cluster">
-      <h3>Focus areas</h3>
-      <div class="tag-list">
-        <span class="tag">Python automation</span>
-        <span class="tag">Network validation</span>
-        <span class="tag">Synthetic traffic</span>
-        <span class="tag">CI and release health</span>
-        <span class="tag">QA tooling</span>
-        <span class="tag">Reliability workflows</span>
-      </div>
-    </section>
-
-    <section class="tag-cluster">
-      <h3>Working stack</h3>
-      <div class="tag-list">
-        <span class="tag">Python</span>
-        <span class="tag">Flask</span>
-        <span class="tag">SQLite</span>
-        <span class="tag">Gunicorn</span>
-        <span class="tag">AWS</span>
-        <span class="tag">RabbitMQ</span>
-        <span class="tag">GitHub Actions</span>
-        <span class="tag">Docker</span>
-      </div>
-    </section>
-  </div>
-</section>
-
-<section class="suite-section">
-  <div class="summary-band">
-    <div class="summary-band__item">
-      <span class="summary-band__label eyebrow">Current state</span>
-      <span class="summary-band__value">Core portfolio path is working and presentable.</span>
-    </div>
-    <div class="summary-band__item">
-      <span class="summary-band__label eyebrow">Main next fix</span>
-      <span class="summary-band__value">Replace pending LinkedIn and scheduling placeholders with final URLs.</span>
-    </div>
-    <div class="summary-band__item">
-      <span class="summary-band__label eyebrow">Best review order</span>
-      <span class="summary-band__value">Resume -> Projects -> Blog -> Contact</span>
-    </div>
-  </div>
-</section>
+<section class="projects-overview" id="projects" aria-labelledby="projects-heading">
+<h2 id="projects-heading">Projects</h2>
+<p class="section-intro">Selected work on backend tools, systems automation, and distributed systems.</p>
+<div class="project-grid">
+<article class="project-card"><div class="project-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><h3>DPDK Wizard</h3></div><p>A .NET/Avalonia application with a Python helper and Go audit service for configuring and managing DPDK environments.</p><p><strong>Role:</strong> Primary developer.</p><a href="{{ '/projects/#dpdk-wizard' | relative_url }}">View project <span aria-hidden="true">→</span><span class="sr-only">: DPDK Wizard</span></a></article>
+<article class="project-card"><div class="project-title"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M16 6h2m-2 12h2"/></svg><h3>Traffic Generator</h3></div><p>A Flask tool for generating and managing network traffic, used by approximately 15 QA engineers.</p><p><strong>Role:</strong> Developer.</p><a href="{{ '/projects/#traffic-generator' | relative_url }}">View project <span aria-hidden="true">→</span><span class="sr-only">: Traffic Generator</span></a></article>
+<article class="project-card"><div class="project-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="3"/><circle cx="4" cy="19" r="3"/><circle cx="20" cy="19" r="3"/><path d="m10 7-5 9m9-9 5 9M7 19h10"/></svg><h3>Distributed file sharing</h3></div><p>A team project building a distributed file sharing system with Python, aioquic, and Docker.</p><p><strong>Role:</strong> Contributed QA, networking and scripts.</p><a href="{{ '/projects/#distributed-file-sharing' | relative_url }}">View project <span aria-hidden="true">→</span><span class="sr-only">: Distributed file sharing</span></a></article>
+</div></section>
+<section class="home-close"><div><h2>Let’s build something useful.</h2><p>Available for full-time work now, with nationwide relocation and on-site availability. No sponsorship required.</p></div><a class="button button-outline" href="mailto:tuanwang1@gmail.com">Get in touch <span aria-hidden="true">→</span></a></section>
+<script type="module" src="{{ '/assets/js/seal.js' | relative_url }}"></script>

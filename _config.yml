@@ -1,20 +1,20 @@
 title: Tuan Wang
-description: SDET Portfolio | Test Automation | Network Systems Validation
+description: Software engineer building Python backend tools, Linux automation, and distributed systems.
 url: "https://twang2000.github.io"
 baseurl: "/professional_website"
 theme: minima
 markdown: kramdown
-
 author:
   name: Tuan Wang
   email: tuanwang1@gmail.com
-
 header_pages:
   - resume.md
   - projects.md
   - blog.md
   - contact.md
-
-minima:
-  social_links:
-    github: tuanwang1
+exclude:
+  - PRODUCT.md
+  - DESIGN.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock

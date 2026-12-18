@@ -1,0 +1,139 @@
+---
+name: Tuan Wang Portfolio
+description: A clear engineering portfolio with a playful harbor seal.
+colors:
+  ground: "#f6f8fc"
+  ink: "#09163c"
+  muted: "#343b50"
+  blue: "#0866cf"
+  line: "#ccd5e3"
+  soft: "#e8f2ff"
+typography:
+  display:
+    fontFamily: "Sarala, Arial, sans-serif"
+    fontSize: "89px"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: "Sarala, Arial, sans-serif"
+    fontSize: "48px"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.03em"
+  title:
+    fontFamily: "Sarala, Arial, sans-serif"
+    fontSize: "27px"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.035em"
+  body:
+    fontFamily: "Sarala, Arial, sans-serif"
+    fontSize: "18px"
+    lineHeight: 1.65
+  label:
+    fontFamily: "Sarala, Arial, sans-serif"
+    fontSize: "14px"
+    lineHeight: 1.5
+rounded:
+  button: "8px"
+  card: "12px"
+  icon: "9px"
+  seal-control: "6px"
+spacing:
+  grid-gap: "24px"
+  action-gap: "24px"
+components:
+  button-primary:
+    backgroundColor: "{colors.blue}"
+    textColor: "#ffffff"
+    rounded: "{rounded.button}"
+    padding: "12px 28px"
+  button-primary-hover:
+    backgroundColor: "#0756af"
+  button-outline:
+    backgroundColor: "transparent"
+    textColor: "#075ec9"
+    rounded: "{rounded.button}"
+    padding: "12px 28px"
+  button-outline-hover:
+    backgroundColor: "#e7f0ff"
+  project-card:
+    backgroundColor: "#ffffff66"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+    padding: "22px 26px 24px"
+---
+# Design System: Tuan Wang Portfolio
+
+## Overview
+**Creative North Star: "The Clear Introduction"**
+
+A clear, personal engineering portfolio with a cool near-white ground, deep navy typography, and blue actions. The approved composition gives the name, work, and recruiter actions generous space. A small procedural baby harbor seal adds warmth beside the introduction without obscuring the text or actions.
+
+**Key Characteristics:**
+- Clear sans-serif hierarchy and generous whitespace.
+- Quiet outlined cards with pale blue icon tiles.
+- A playful, supplementary Three.js harbor seal.
+
+## Colors
+A cool, restrained palette puts navy text and blue actions on a near-white ground.
+
+### Primary
+- **Action Blue** (`#0866cf`): filled primary actions and their borders.
+
+### Neutral
+- **Cool Paper** (`#f6f8fc`): page ground.
+- **Deep Navy** (`#09163c`): headings, navigation, and default text.
+- **Slate Text** (`#343b50`): secondary prose, captions, and footer.
+- **Quiet Outline** (`#ccd5e3`): card borders and section separators.
+- **Ice Blue** (`#e8f2ff`): icon tiles and seal-control hover fill.
+
+Links use `#075ec9`; focus outlines use `#165bc4`. The seal has its own cream fur and gray spots, with transparent canvas surroundings.
+
+## Typography
+**Display / Body / Label Fonts:** self-hosted Sarala, Arial, sans-serif. Regular and bold weights provide a consistent, approachable voice.
+
+### Hierarchy
+- **Display:** 89px bold name, tightening to 76px, 66px, then 55px at the responsive thresholds.
+- **Headline:** 48px bold hero statement, reducing to 40px, 36px, then 31px.
+- **Title:** 27px bold project titles; general section headings use 36px and the Projects heading uses 40px.
+- **Body:** 18px / 1.65 base; hero copy uses 25px / 1.55, reducing to 21px and 18px. Card prose uses 18px / 1.5 on desktop.
+- **Label:** 14px seal caption and footer; secondary seal instruction and controls use 12px.
+
+## Layout
+The home surface has a 1440px maximum container with 28px side padding. The header spans the viewport and uses a minimum height of 82px. The desktop hero has 62px top padding and reserves 340px beside its supporting copy for the seal. Primary actions use a wrapping flex row with a 24px gap.
+
+Project summaries form three equal columns with a 24px gap. At 900px and below they stack, navigation wraps onto its own row, and the seal moves into normal flow below the actions. At 480px and below the home gutters are 22px. Interior pages have a 1080px container, 40px side padding, and a 76ch prose measure. The 1200px threshold reduces typography and seal width; 1500px adjusts the wide hero.
+
+## Elevation & Depth
+Most depth comes from borders and translucent white card surfaces. Cards do not lift on hover. The procedural seal receives directional and hemisphere lighting, a soft contact shadow, and a fine procedural bump texture.
+
+**Shadow Vocabulary:** `0 4px 14px #1b4a8d1f` appears on filled button hover. The Three.js ground shadow uses opacity `0.13`.
+
+## Shapes
+Buttons have 8px corners, project cards 12px, icon tiles 9px, and seal controls 6px. Cards and dividers use 1px outlines; primary buttons use 1.5px borders. Line icons are inline SVG with rounded caps and joins. The seal uses rounded procedural ellipsoids, whisker curves, and surface spots.
+
+## Components
+**Primary action — clear and substantial.** Blue fill, white bold text, 62px minimum desktop height, 12px 28px padding, and an optional outlined SVG icon. Hover darkens to `#0756af` with the ambient shadow.
+
+**Outline action — quiet companion.** Transparent fill, blue border and link-blue text; hover fills with `#e7f0ff`. Mobile hero actions reduce to 52px minimum height.
+
+**Navigation — direct text links.** Navy labels with a 3px transparent bottom border. Hover and current-page state reveal `#1474e2`. The brand stays bold and unadorned.
+
+**Project card — readable work summary.** A pale icon tile precedes a bold title, description, contribution, and bottom-aligned text link. Background is `#ffffff66`; border uses Quiet Outline. The link gains an underline on hover.
+
+**Seal exhibit — a small interactive companion.** A transparent 340px-wide stage, 245px desktop height, caption, and two outlined controls. Drag or arrow keys rotate; tap, Enter, Space, or Say hello greets. Pause motion suspends idle animation. Reduced motion starts paused; greeting toggles a static flipper pose when paused. Motion stops offscreen and in hidden tabs. WebGL failure shows readable fallback text and disables controls; JavaScript-disabled visitors receive explanatory text.
+
+Links, buttons, and canvas use a 3px `#165bc4` focus outline with 5px offset. Disabled buttons have half opacity and the default cursor. Buttons retain native pressed feedback; the canvas changes from grab to grabbing while active. No form or error-input component exists.
+
+## Do's and Don'ts
+### Do:
+- **Do** use Sarala with Arial and sans-serif fallbacks.
+- **Do** keep blue actions prominent and project summaries readable.
+- **Do** provide visible keyboard focus, reduced motion, and a readable 3D fallback.
+
+### Don't:
+- **Don’t** place the seal over the title or recruiter actions.
+- **Don’t** replace the procedural seal with shipping raster artwork.
+- **Don’t** introduce unsupported project claims or simulated product screenshots.

@@ -1,5 +1,6 @@
-import {containPlay, stepPlay} from './seal-physics.js';
+import {containPlay, stepPlay} from './seal-physics.js?v=seal-spin8';
 // A procedural plush seal: modeled, lit, and animated locally with Three.js.
+const SQUISH = 1.3;
 const canvas = document.querySelector('#seal-canvas');
 const stage = document.querySelector('#seal-stage');
 const fallback = document.querySelector('#seal-fallback');
@@ -157,7 +158,7 @@ async function start() {
   const shadowTexture = new T.CanvasTexture(shadowCanvas);
   const shadow = new T.Mesh(new T.PlaneGeometry(4.5,5), new T.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false}));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = -.745; scene.add(shadow);
-  const play = {x:0, y:0, vx:0, vy:0, gravity:900,
+  const play = {x:0, y:0, vx:0, vy:0, angle:0, angularVelocity:0, yaw:0, yawVelocity:0, gravity:900,
     bounds:{left:0,right:0,bottom:0,top:0}};
   let worldPerPixel = 1, initialized = false;
   const screenRight = new T.Vector3(), screenUp = new T.Vector3();
@@ -177,7 +178,7 @@ async function start() {
       jellyVelocity += (-38 * jelly - 6.5 * jellyVelocity) * dt;
       jelly += jellyVelocity * dt;
     }
-    jellyUniform.value = paused ? 0 : jelly * .3;
+    jellyUniform.value = paused ? 0 : jelly * .3 * SQUISH;
     jellyPhase.value = time * 8;
     const activeWave = paused ? (staticWave ? .9 : 0) : wave > 0 ? Math.sin(Math.min(wave, .3)/.3*Math.PI/2) : 0;
     const hopProgress = hop > 0 ? (2.1-hop)/2.1 : 1;
@@ -185,11 +186,11 @@ async function start() {
     const height = paused ? 0 : hopArc*.42;
     const landing = hop > 0 ? Math.cos(hopProgress*Math.PI*6)*.09*(1-hopProgress) : 0;
     if (!paused && hop > 0) jellyVelocity += landing * dt * 35;
-    const stretch = paused ? (staticHop ? .93 : 1) : 1 + Math.sin(time*2)*.012 + height*.15 - landing;
+    const stretch = paused ? (staticHop ? 1-.07*SQUISH : 1) : 1 + SQUISH*(Math.sin(time*2)*.012 + height*.15 - landing - Math.min(.09,Math.abs(jelly)*.14));
     pup.scale.set(1/Math.sqrt(stretch), stretch, 1/Math.sqrt(stretch));
     bounceRoot.position.y = height + (stretch-1)*.737;
-    pup.rotation.y = paused ? rotation : T.MathUtils.damp(pup.rotation.y, rotation+Math.sin(time*.7)*.055+gazeX*.10, 9, dt);
-    pup.rotation.z = paused ? (staticHop ? -.09 : 0) : Math.sin(time*1.6)*.025+Math.sin(time*10)*activeWave*.035;
+    pup.rotation.y = paused ? rotation+play.yaw : T.MathUtils.damp(pup.rotation.y, rotation+play.yaw+Math.sin(time*.7)*.055+gazeX*.10, 9, dt);
+    pup.rotation.z = play.angle + (paused ? (staticHop ? -.09 : 0) : Math.sin(time*1.6)*.025+Math.sin(time*10)*activeWave*.035);
     face.rotation.y = paused ? 0 : T.MathUtils.damp(face.rotation.y,gazeX*.045,8,dt);
     face.rotation.x = paused ? 0 : T.MathUtils.damp(face.rotation.x,-gazeY*.035,8,dt);
     const blinkPhase = time%5.4;
@@ -208,6 +209,7 @@ async function start() {
     const playX=play.x.toFixed(1),playY=play.y.toFixed(1);
     if(stage.dataset.playX!==playX)stage.dataset.playX=playX;
     if(stage.dataset.playY!==playY)stage.dataset.playY=playY;
+    stage.dataset.yaw=play.yaw.toFixed(2);stage.dataset.tilt=play.angle.toFixed(2);
     renderer.render(scene,camera);
     if (!paused&&visible&&!document.hidden) frame = requestAnimationFrame(draw);
   }
@@ -223,7 +225,7 @@ async function start() {
       screenUp.setFromMatrixColumn(camera.matrixWorld,1);
       worldPerPixel=2*distance*Math.tan(T.MathUtils.degToRad(camera.fov/2))/height;
       // Project a conservative full-turn envelope, including the hop and jelly ripple.
-      const halfWidth=1.95/worldPerPixel, halfHeight=1.55/worldPerPixel;
+      const halfWidth=2.1/worldPerPixel, halfHeight=1.85/worldPerPixel;
       const horizontal=Math.max(0,width/2-18-halfWidth);
       const vertical=Math.max(0,height/2-18-halfHeight);
       play.bounds={left:-horizontal,right:horizontal,bottom:-vertical,top:vertical};
@@ -238,8 +240,8 @@ async function start() {
   function sayHello() { if(paused)staticWave=!staticWave;else {wave=2.4;jellyVelocity=1.2;}stage.dataset.greeting='hello';requestDraw(); }
   function happyHop() { if(paused){staticHop=!staticHop;}else{hop=2.1;wave=.8;jellyVelocity=2.1;}stage.dataset.action='hop';requestDraw(); }
   waveButton.addEventListener('click',sayHello); hopButton.addEventListener('click',happyHop);
-  motionButton.addEventListener('click',()=>{release(null,true);play.vx=play.vy=0;paused=!paused;staticWave=staticHop=false;last=0;controls();requestDraw();});
-  preference.addEventListener('change',event=>{release(null,true);play.vx=play.vy=0;paused=event.matches;wave=hop=0;staticWave=staticHop=false;controls();requestDraw();});
+  motionButton.addEventListener('click',()=>{release(null,true);play.vx=play.vy=play.angularVelocity=play.yawVelocity=0;paused=!paused;staticWave=staticHop=false;last=0;controls();requestDraw();});
+  preference.addEventListener('change',event=>{release(null,true);play.vx=play.vy=play.angularVelocity=play.yawVelocity=0;paused=event.matches;wave=hop=0;staticWave=staticHop=false;controls();requestDraw();});
   function point(event) {
     const box=canvas.getBoundingClientRect();
     return {x:event.clientX-box.left-box.width/2,y:box.height/2-(event.clientY-box.top)};
@@ -248,12 +250,12 @@ async function start() {
     if (!drag || (event && event.pointerId!==drag.id)) return;
     const held=drag; drag=null; stage.dataset.dragging='false';
     if(canvas.hasPointerCapture(held.id))canvas.releasePointerCapture(held.id);
-    if(cancelled || paused || performance.now()-held.time>100)play.vx=play.vy=0;
+    if(cancelled || paused || performance.now()-held.time>100)play.vx=play.vy=play.angularVelocity=play.yawVelocity=0;
     if(!cancelled&&!held.moved)sayHello();
     requestDraw();
   }
   function resetPlay() {
-    release(null,true);play.x=0;play.y=play.bounds.bottom;play.vx=play.vy=0;
+    release(null,true);play.x=0;play.y=play.bounds.bottom;play.vx=play.vy=play.angle=play.angularVelocity=play.yaw=play.yawVelocity=0;
     rotation=0;hop=wave=jelly=jellyVelocity=0;staticWave=staticHop=false;
     stage.dataset.action='reset';requestDraw();
   }
@@ -265,8 +267,8 @@ async function start() {
     scene.updateMatrixWorld();raycaster.setFromCamera(pointer,camera);
     if(!raycaster.intersectObject(pup,true).length)return;
     event.preventDefault();canvas.focus({preventScroll:true});
-    play.vx=play.vy=0;hop=0;
-    drag={id:event.pointerId,x:p.x,y:p.y,offsetX:play.x-p.x,offsetY:play.y-p.y,
+    play.vx=play.vy=play.angularVelocity=play.yawVelocity=0;hop=0;
+    drag={id:event.pointerId,x:p.x,y:p.y,offsetX:play.x-p.x,offsetY:play.y-p.y,grabX:p.x-play.x,grabY:p.y-play.y,startAngle:play.angle,startYaw:play.yaw,
       time:performance.now(),moved:false};
     canvas.setPointerCapture(event.pointerId);stage.dataset.dragging='true';
     if(!paused)jellyVelocity=1.1;requestDraw();
@@ -278,8 +280,15 @@ async function start() {
       event.preventDefault();
       const now=performance.now(),elapsed=Math.max(.008,(now-drag.time)/1000);
       if(Math.hypot(p.x-drag.x,p.y-drag.y)>4)drag.moved=true;
-      const oldX=play.x,oldY=play.y;
+      const oldX=play.x,oldY=play.y,oldAngle=play.angle,oldYaw=play.yaw;
       play.x=p.x+drag.offsetX;play.y=p.y+drag.offsetY;containPlay(play);
+      const dx=p.x-drag.x,dy=p.y-drag.y;
+      // The grab point acts as a lever: off-center lifts tilt, sideways sweeps spin.
+      const torque=(drag.grabY*dx-drag.grabX*dy)*.00012;
+      play.angle=T.MathUtils.clamp(drag.startAngle+torque,-.65,.65);
+      play.yaw=drag.startYaw+dx*.013;
+      play.angularVelocity=T.MathUtils.clamp((play.angle-oldAngle)/elapsed,-4,4);
+      play.yawVelocity=T.MathUtils.clamp((play.yaw-oldYaw)/elapsed,-4,4);
       const speedLimit=box.height*2;
       play.vx=T.MathUtils.clamp((play.x-oldX)/elapsed,-speedLimit,speedLimit);
       play.vy=T.MathUtils.clamp((play.y-oldY)/elapsed,-speedLimit,speedLimit);

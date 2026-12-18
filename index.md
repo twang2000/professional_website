@@ -15,11 +15,11 @@ description: Tuan Wang builds Python automation, full-stack tools, Linux infrast
 </div></div></div>
 <figure class="seal-exhibit" aria-labelledby="seal-caption">
 <div class="seal-stage" id="seal-stage">
-<canvas id="seal-canvas" tabindex="0" role="img" aria-label="Interactive plush baby seal. Drag or use arrow keys to rotate, Enter to wave, H to hop, and Home to face forward." aria-describedby="seal-caption"></canvas>
+<canvas id="seal-canvas" tabindex="0" role="img" aria-label="Interactive plush baby seal in a play box. Grab and drag to move, then release for a gentle bounce. Arrow keys move, Shift plus left or right rotates, Enter waves, H hops, and Home or Escape resets." aria-describedby="seal-caption"></canvas>
 <p id="seal-fallback" class="seal-fallback">A little harbor seal lives here when 3D is available.</p>
 </div>
-<figcaption id="seal-caption"><span>Drag to turn · tap to say hello · double-tap for a happy hop</span></figcaption>
-<div class="seal-controls"><button id="seal-wave" type="button" disabled>Say hello</button><button id="seal-hop" type="button" disabled>Happy hop</button><button id="seal-motion" type="button" aria-pressed="false" disabled>Pause motion</button></div>
+<figcaption id="seal-caption"><span>Grab and jiggle · release for a gentle bounce</span><span class="sr-only">Arrow keys move the seal. Shift and left or right rotates it. Home resets.</span></figcaption>
+<div class="seal-controls"><button id="seal-wave" type="button" disabled>Say hello</button><button id="seal-hop" type="button" disabled>Happy hop</button><button id="seal-motion" type="button" aria-pressed="false" disabled>Pause motion</button><button id="seal-reset" type="button" disabled>Reset seal</button></div>
 <a class="seal-about" href="{{ '/projects/#harbor-seal' | relative_url }}">How it works</a>
 <noscript><p>Enable JavaScript to meet the interactive 3D harbor seal.</p></noscript>
 </figure>
@@ -33,4 +33,4 @@ description: Tuan Wang builds Python automation, full-stack tools, Linux infrast
 <article class="project-card"><div class="project-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="3"/><circle cx="4" cy="19" r="3"/><circle cx="20" cy="19" r="3"/><path d="m10 7-5 9m9-9 5 9M7 19h10"/></svg><h3>Distributed file sharing</h3></div><p>A team project building a distributed file sharing system with Python, aioquic, and Docker.</p><p><strong>Role:</strong> Contributed QA, networking, and Docker.</p><a href="{{ '/projects/#distributed-file-sharing' | relative_url }}">View project <span aria-hidden="true">→</span><span class="sr-only">: Distributed file sharing</span></a></article>
 </div><p class="project-more">More work: <a href="{{ '/projects/#ai-mobile' | relative_url }}">AI and mobile apps</a> · <a href="{{ '/projects/#data-research' | relative_url }}">Data and research</a> · <a href="{{ '/projects/#security-scheduling' | relative_url }}">Security and scheduling</a>.</p></section>
 <section class="home-close"><div><h2>Let’s build something useful.</h2><p>Available for full-time work now, with nationwide relocation and on-site availability. No sponsorship required.</p></div><a class="button button-outline" href="mailto:tuanwang1@gmail.com">Get in touch <span aria-hidden="true">→</span></a></section>
-<script type="module" src="{{ '/assets/js/seal.js?v=seal-body6' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/seal.js?v=seal-play7' | relative_url }}"></script>

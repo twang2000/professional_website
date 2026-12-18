@@ -1,3 +1,4 @@
+import {containPlay, stepPlay} from './seal-physics.js';
 // A procedural plush seal: modeled, lit, and animated locally with Three.js.
 const canvas = document.querySelector('#seal-canvas');
 const stage = document.querySelector('#seal-stage');
@@ -5,13 +6,14 @@ const fallback = document.querySelector('#seal-fallback');
 const waveButton = document.querySelector('#seal-wave');
 const hopButton = document.querySelector('#seal-hop');
 const motionButton = document.querySelector('#seal-motion');
+const resetButton = document.querySelector('#seal-reset');
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 let paused = preference.matches, visible = true, frame = 0, disposed = false;
 function unavailable() {
   canvas.hidden = true;
   fallback.hidden = false;
   fallback.textContent = 'The seal is taking a nap. Your browser could not start 3D.';
-  for (const button of [waveButton, hopButton, motionButton]) button.disabled = true;
+  for (const button of [waveButton, hopButton, motionButton, resetButton]) button.disabled = true;
   stage.dataset.status = 'fallback';
 }
 async function start() {
@@ -64,7 +66,8 @@ async function start() {
     parent.add(mesh); return mesh;
   }
 
-  const bounceRoot = new T.Group(); scene.add(bounceRoot);
+  const playRoot = new T.Group(); scene.add(playRoot);
+  const bounceRoot = new T.Group(); playRoot.add(bounceRoot);
   const pup = new T.Group(); bounceRoot.add(pup);
   // One continuous plush surface: extend the original head backward into a body.
   const anatomy = new T.Group(); anatomy.position.set(0, 0, .55); pup.add(anatomy);
@@ -154,12 +157,21 @@ async function start() {
   const shadowTexture = new T.CanvasTexture(shadowCanvas);
   const shadow = new T.Mesh(new T.PlaneGeometry(4.5,5), new T.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false}));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = -.745; scene.add(shadow);
+  const play = {x:0, y:0, vx:0, vy:0, gravity:900,
+    bounds:{left:0,right:0,bottom:0,top:0}};
+  let worldPerPixel = 1, initialized = false;
+  const screenRight = new T.Vector3(), screenUp = new T.Vector3();
+  const raycaster = new T.Raycaster(), pointer = new T.Vector2();
   let jelly = 0, jellyVelocity = 0;
   let rotation = 0, gazeX = 0, gazeY = 0, drag = null, wave = 0, hop = 0, time = 0, last = 0, staticWave = false, staticHop = false;
   function draw(now = 0) {
     frame = 0; if (disposed) return;
     const dt = last ? Math.min((now-last)/1000, .04) : 0; last = now;
     if (!paused) { time += dt; wave = Math.max(0, wave-dt); hop = Math.max(0, hop-dt); }
+    if (!paused && !drag) {
+      const impact = stepPlay(play, dt);
+      if (impact > 25) jellyVelocity = Math.min(3, jellyVelocity + impact / 220);
+    }
     if (!paused) {
       // Semi-implicit integration of a damped spring, excited by interaction.
       jellyVelocity += (-38 * jelly - 6.5 * jellyVelocity) * dt;
@@ -185,7 +197,17 @@ async function start() {
     for (const eye of eyes) eye.scale.y = blink;
     flippers[0].rotation.z = paused ? 0 : Math.sin(time*1.8)*.07;
     flippers[1].rotation.z = -activeWave*(.7+Math.sin(time*12)*.45);
-    shadow.scale.setScalar(1-height*.23); shadow.material.opacity = 1-height*.5;
+    playRoot.position.copy(screenRight).multiplyScalar(play.x * worldPerPixel)
+      .addScaledVector(screenUp, play.y * worldPerPixel);
+    const lift = Math.max(0, play.y - play.bounds.bottom) * worldPerPixel + height;
+    shadow.position.copy(screenRight).multiplyScalar(play.x * worldPerPixel)
+      .addScaledVector(screenUp, play.bounds.bottom * worldPerPixel);
+    shadow.position.y -= .745;
+    shadow.scale.setScalar(Math.max(.55, 1-lift*.12));
+    shadow.material.opacity = Math.max(.18, 1-lift*.3);
+    const playX=play.x.toFixed(1),playY=play.y.toFixed(1);
+    if(stage.dataset.playX!==playX)stage.dataset.playX=playX;
+    if(stage.dataset.playY!==playY)stage.dataset.playY=playY;
     renderer.render(scene,camera);
     if (!paused&&visible&&!document.hidden) frame = requestAnimationFrame(draw);
   }
@@ -196,7 +218,18 @@ async function start() {
       renderer.setSize(width,height,false); camera.aspect=width/height;
       const distance=Math.max(7.5,10.5/camera.aspect);
       camera.position.set(1.1,.38,1).normalize().multiplyScalar(distance);
-      camera.lookAt(0,.04,0); camera.updateProjectionMatrix(); requestDraw();
+      camera.lookAt(0,.04,0); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+      screenRight.setFromMatrixColumn(camera.matrixWorld,0);
+      screenUp.setFromMatrixColumn(camera.matrixWorld,1);
+      worldPerPixel=2*distance*Math.tan(T.MathUtils.degToRad(camera.fov/2))/height;
+      // Project a conservative full-turn envelope, including the hop and jelly ripple.
+      const halfWidth=1.95/worldPerPixel, halfHeight=1.55/worldPerPixel;
+      const horizontal=Math.max(0,width/2-18-halfWidth);
+      const vertical=Math.max(0,height/2-18-halfHeight);
+      play.bounds={left:-horizontal,right:horizontal,bottom:-vertical,top:vertical};
+      play.gravity=height*2.4;
+      if(!initialized){play.y=play.bounds.bottom;initialized=true;}
+      containPlay(play); requestDraw();
     }
   }
   const resizeObserver=new ResizeObserver(resize); resizeObserver.observe(stage);
@@ -205,25 +238,81 @@ async function start() {
   function sayHello() { if(paused)staticWave=!staticWave;else {wave=2.4;jellyVelocity=1.2;}stage.dataset.greeting='hello';requestDraw(); }
   function happyHop() { if(paused){staticHop=!staticHop;}else{hop=2.1;wave=.8;jellyVelocity=2.1;}stage.dataset.action='hop';requestDraw(); }
   waveButton.addEventListener('click',sayHello); hopButton.addEventListener('click',happyHop);
-  motionButton.addEventListener('click',()=>{paused=!paused;staticWave=staticHop=false;last=0;controls();requestDraw();});
-  preference.addEventListener('change',event=>{paused=event.matches;wave=hop=0;staticWave=staticHop=false;controls();requestDraw();});
-  canvas.addEventListener('pointerdown',event=>{drag={x:event.clientX,rotation,moved:false};});
+  motionButton.addEventListener('click',()=>{release(null,true);play.vx=play.vy=0;paused=!paused;staticWave=staticHop=false;last=0;controls();requestDraw();});
+  preference.addEventListener('change',event=>{release(null,true);play.vx=play.vy=0;paused=event.matches;wave=hop=0;staticWave=staticHop=false;controls();requestDraw();});
+  function point(event) {
+    const box=canvas.getBoundingClientRect();
+    return {x:event.clientX-box.left-box.width/2,y:box.height/2-(event.clientY-box.top)};
+  }
+  function release(event, cancelled=false) {
+    if (!drag || (event && event.pointerId!==drag.id)) return;
+    const held=drag; drag=null; stage.dataset.dragging='false';
+    if(canvas.hasPointerCapture(held.id))canvas.releasePointerCapture(held.id);
+    if(cancelled || paused || performance.now()-held.time>100)play.vx=play.vy=0;
+    if(!cancelled&&!held.moved)sayHello();
+    requestDraw();
+  }
+  function resetPlay() {
+    release(null,true);play.x=0;play.y=play.bounds.bottom;play.vx=play.vy=0;
+    rotation=0;hop=wave=jelly=jellyVelocity=0;staticWave=staticHop=false;
+    stage.dataset.action='reset';requestDraw();
+  }
+  resetButton.addEventListener('click',resetPlay);
+  canvas.addEventListener('pointerdown',event=>{
+    if(event.button!==0 || drag)return;
+    const p=point(event),box=canvas.getBoundingClientRect();
+    pointer.set(p.x/box.width*2,p.y/box.height*2);
+    scene.updateMatrixWorld();raycaster.setFromCamera(pointer,camera);
+    if(!raycaster.intersectObject(pup,true).length)return;
+    event.preventDefault();canvas.focus({preventScroll:true});
+    play.vx=play.vy=0;hop=0;
+    drag={id:event.pointerId,x:p.x,y:p.y,offsetX:play.x-p.x,offsetY:play.y-p.y,
+      time:performance.now(),moved:false};
+    canvas.setPointerCapture(event.pointerId);stage.dataset.dragging='true';
+    if(!paused)jellyVelocity=1.1;requestDraw();
+  });
   canvas.addEventListener('pointermove',event=>{
-    const box=canvas.getBoundingClientRect();gazeX=(event.clientX-box.left)/box.width*2-1;gazeY=(event.clientY-box.top)/box.height*2-1;
-    if(drag){const delta=event.clientX-drag.x;if(Math.abs(delta)>5){drag.moved=true;canvas.setPointerCapture(event.pointerId);}rotation=drag.rotation+delta*.012;if(!paused)jellyVelocity=T.MathUtils.clamp(jellyVelocity+delta*.0008,-2,2);}
+    const p=point(event),box=canvas.getBoundingClientRect();
+    gazeX=p.x/box.width*2;gazeY=-p.y/box.height*2;
+    if(drag && event.pointerId===drag.id){
+      event.preventDefault();
+      const now=performance.now(),elapsed=Math.max(.008,(now-drag.time)/1000);
+      if(Math.hypot(p.x-drag.x,p.y-drag.y)>4)drag.moved=true;
+      const oldX=play.x,oldY=play.y;
+      play.x=p.x+drag.offsetX;play.y=p.y+drag.offsetY;containPlay(play);
+      const speedLimit=box.height*2;
+      play.vx=T.MathUtils.clamp((play.x-oldX)/elapsed,-speedLimit,speedLimit);
+      play.vy=T.MathUtils.clamp((play.y-oldY)/elapsed,-speedLimit,speedLimit);
+      if(!paused)jellyVelocity=T.MathUtils.clamp(jellyVelocity+Math.hypot(play.x-oldX,play.y-oldY)*.015,-3,3);
+      drag.time=now;
+    }
     requestDraw();
   });
-  canvas.addEventListener('pointerup',()=>{if(drag&&!drag.moved)sayHello();drag=null;});
-  canvas.addEventListener('pointercancel',()=>{drag=null;});
+  canvas.addEventListener('pointerup',event=>release(event));
+  canvas.addEventListener('pointercancel',event=>release(event,true));
+  canvas.addEventListener('lostpointercapture',event=>release(event,true));
   canvas.addEventListener('pointerleave',()=>{gazeX=gazeY=0;requestDraw();});
   canvas.addEventListener('dblclick',happyHop);
   canvas.addEventListener('keydown',event=>{
-    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();rotation+=event.key==='ArrowLeft'?-.25:.25;requestDraw();}
-    if(event.key==='Home'){event.preventDefault();rotation=0;requestDraw();}
+    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){
+      event.preventDefault();
+      if(event.shiftKey && ['ArrowLeft','ArrowRight'].includes(event.key)){
+        rotation+=event.key==='ArrowLeft'?-.25:.25;
+      }else{
+        const dx=event.key==='ArrowLeft'?-18:event.key==='ArrowRight'?18:0;
+        const dy=event.key==='ArrowUp'?18:event.key==='ArrowDown'?-18:0;
+        play.x+=dx;play.y+=dy;containPlay(play);
+        play.vx=paused?0:dx*7;play.vy=paused?0:Math.max(0,dy*7);
+        if(!paused)jellyVelocity=1.2;
+      }
+      requestDraw();
+    }
+    if(event.key==='Home'||event.key==='Escape'){event.preventDefault();resetPlay();}
     if(event.key==='Enter'||event.key===' '){event.preventDefault();sayHello();}
     if(event.key.toLowerCase()==='h'){event.preventDefault();happyHop();}
   });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;}else{last=0;requestDraw();}});
+  window.addEventListener('blur',()=>release(null,true));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){release(null,true);cancelAnimationFrame(frame);frame=0;}else{last=0;requestDraw();}});
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();cancelAnimationFrame(frame);frame=0;unavailable();});
   canvas.addEventListener('webglcontextrestored',()=>location.reload(),{once:true});
   window.addEventListener('pagehide',event=>{
@@ -231,7 +320,7 @@ async function start() {
     if(!event.persisted){disposed=true;resizeObserver.disconnect();intersection.disconnect();const geometries=new Set(),materials=new Set();scene.traverse(object=>{if(object.isMesh){geometries.add(object.geometry);materials.add(object.material);}});for(const geometry of geometries)geometry.dispose();for(const material of materials)material.dispose();bump.dispose();shadowTexture.dispose();renderer.dispose();}
   });
   window.addEventListener('pageshow',()=>{if(!disposed){last=0;requestDraw();}});
-  fallback.hidden=true;for(const button of [waveButton,hopButton,motionButton])button.disabled=false;
-  stage.dataset.status='ready';stage.dataset.bodyShape='continuous';controls();resize();requestDraw();
+  fallback.hidden=true;for(const button of [waveButton,hopButton,motionButton,resetButton])button.disabled=false;
+  stage.dataset.status='ready';stage.dataset.bodyShape='continuous';stage.dataset.playMode='soft-box';stage.dataset.dragging='false';controls();resize();requestDraw();
 }
 if(canvas)start().catch(unavailable);

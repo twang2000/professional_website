@@ -6,7 +6,6 @@ const waveButton = document.querySelector('#seal-wave');
 const hopButton = document.querySelector('#seal-hop');
 const motionButton = document.querySelector('#seal-motion');
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
-const SEAL_LENGTH_SCALE = 2.5;
 let paused = preference.matches, visible = true, frame = 0, disposed = false;
 function unavailable() {
   canvas.hidden = true;
@@ -25,8 +24,8 @@ async function start() {
   renderer.toneMappingExposure = 1.08;
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(34, 1, .1, 60);
-  camera.position.set(0, .5, 5.1);
-  camera.lookAt(0, .22, 0);
+  camera.position.set(5, 2.1, 7.2);
+  camera.lookAt(0, .04, 0);
   scene.add(new T.HemisphereLight(0xffffff, 0xb8c9dd, 2.6));
   const key = new T.DirectionalLight(0xfffaf5, 3.4);
   key.position.set(-3, 5, 5); scene.add(key);
@@ -67,7 +66,30 @@ async function start() {
 
   const bounceRoot = new T.Group(); scene.add(bounceRoot);
   const pup = new T.Group(); bounceRoot.add(pup);
-  // One continuous, bottom-heavy silhouette rather than a head attached to a long body.
+  // Length runs from the nose toward the tail, along Z. Width stays natural.
+  const anatomy = new T.Group(); anatomy.position.z = 1.05; pup.add(anatomy);
+  const torsoProfile = new T.SplineCurve([
+    new T.Vector2(0, -3.35), new T.Vector2(.16, -3.20),
+    new T.Vector2(.32, -2.85), new T.Vector2(.53, -2.40),
+    new T.Vector2(.74, -1.80), new T.Vector2(.88, -1.10),
+    new T.Vector2(.91, -.45), new T.Vector2(.80, .12),
+    new T.Vector2(.49, .53), new T.Vector2(0, .72)
+  ]);
+  const torsoGeometry = new T.LatheGeometry(torsoProfile.getPoints(100), 80);
+  torsoGeometry.rotateX(Math.PI / 2);
+  torsoGeometry.scale(1, .78, 1);
+  const torsoVertices = torsoGeometry.attributes.position;
+  for (let i = 0; i < torsoVertices.count; i++) {
+    const taper = T.MathUtils.clamp((-torsoVertices.getZ(i) - .6) / 2.75, 0, 1);
+    torsoVertices.setY(i, torsoVertices.getY(i) - .5 * taper * taper);
+  }
+  torsoGeometry.computeVertexNormals();
+  const torso = new T.Mesh(torsoGeometry, fur);
+  torso.position.y = -.19; anatomy.add(torso);
+  const headRoot = new T.Group();
+  headRoot.position.set(0, -.08, .72);
+  headRoot.rotation.y = .9; headRoot.scale.setScalar(.9); anatomy.add(headRoot);
+  // Keep the reference's round plush head and expressive face intact.
   const plushGeometry = new T.SphereGeometry(1, 80, 64);
   const positions = plushGeometry.attributes.position;
   for (let i = 0; i < positions.count; i++) {
@@ -78,8 +100,8 @@ async function start() {
       positions.getZ(i) * .94 * fullness);
   }
   plushGeometry.computeVertexNormals();
-  const body = new T.Mesh(plushGeometry, fur); body.position.y = .03; pup.add(body);
-  const face = new T.Group(); face.position.y = .03; face.scale.x = 1 / SEAL_LENGTH_SCALE; pup.add(face);
+  const head = new T.Mesh(plushGeometry, fur); head.position.y = .03; headRoot.add(head);
+  const face = new T.Group(); face.position.y = .03; headRoot.add(face);
   const eyes = [];
   for (const side of [-1, 1]) {
     const eye = new T.Group(); eye.position.set(side * .48, -.12, .875); face.add(eye);
@@ -105,17 +127,18 @@ async function start() {
   thread(face, [[0, -.39, .977], [0, -.48, .97]], .021, black);
   thread(face, [[-.29, -.49, .925], [-.23, -.57, .95], [-.10, -.57, .972], [0, -.48, .97], [.10, -.57, .972], [.23, -.57, .95], [.29, -.49, .925]], .023, black);
   // A subtle stitched seam is part of the geometry, not a painted face texture.
-  thread(pup, [[0, 1.13, 0], [0, 1.03, .39], [0, .86, .61], [0, .64, .77]], .004, new T.MeshStandardMaterial({color: 0xdde0e5, roughness: 1}));
+  thread(headRoot, [[0, 1.13, 0], [0, 1.03, .39], [0, .86, .61], [0, .64, .77]], .004, new T.MeshStandardMaterial({color: 0xdde0e5, roughness: 1}));
 
   const flippers = [];
   for (const side of [-1, 1]) {
-    const pivot = new T.Group(); pivot.position.set(side * 1.02, -.65, -.08); pup.add(pivot);
+    const pivot = new T.Group(); pivot.position.set(side * .82, -.68, .05); anatomy.add(pivot);
     const flipper = oval(pivot, fur, [side * .24, -.015, .08], [.43, .16, .28]);
     flipper.rotation.z = side * .18;
+    flipper.rotation.y = side * .38;
     flippers.push(pivot);
   }
   for (const side of [-1, 1]) {
-    const tail = oval(pup, fur, [side * .21, -.78, -.79], [.28, .13, .40]);
+    const tail = oval(anatomy, fur, [side * .20, -.72, -3.42], [.30, .13, .50]);
     tail.rotation.y = side * .4;
   }
   // Soft contact shadow, generated at runtime; never a hard-edged block under the pup.
@@ -125,7 +148,7 @@ async function start() {
   gradient.addColorStop(0, 'rgba(59,77,105,.30)'); gradient.addColorStop(.55, 'rgba(59,77,105,.12)'); gradient.addColorStop(1, 'rgba(59,77,105,0)');
   shadowContext.fillStyle = gradient; shadowContext.fillRect(0,0,128,128);
   const shadowTexture = new T.CanvasTexture(shadowCanvas);
-  const shadow = new T.Mesh(new T.PlaneGeometry(4.1,2.7), new T.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false}));
+  const shadow = new T.Mesh(new T.PlaneGeometry(4.5,7), new T.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false}));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = -.96; scene.add(shadow);
   let rotation = 0, gazeX = 0, gazeY = 0, drag = null, wave = 0, hop = 0, time = 0, last = 0, staticWave = false, staticHop = false;
   function draw(now = 0) {
@@ -138,7 +161,7 @@ async function start() {
     const height = paused ? 0 : hopArc*.42;
     const landing = hop > 0 ? Math.cos(hopProgress*Math.PI*6)*.09*(1-hopProgress) : 0;
     const stretch = paused ? (staticHop ? .93 : 1) : 1 + Math.sin(time*2)*.012 + height*.15 - landing;
-    pup.scale.set(SEAL_LENGTH_SCALE/Math.sqrt(stretch), stretch, 1/Math.sqrt(stretch));
+    pup.scale.set(1/Math.sqrt(stretch), stretch, 1/Math.sqrt(stretch));
     bounceRoot.position.y = height + (stretch-1)*.95;
     pup.rotation.y = paused ? rotation : T.MathUtils.damp(pup.rotation.y, rotation+Math.sin(time*.7)*.055+gazeX*.10, 9, dt);
     pup.rotation.z = paused ? (staticHop ? -.09 : 0) : Math.sin(time*1.6)*.025+Math.sin(time*10)*activeWave*.035;
@@ -154,7 +177,15 @@ async function start() {
     if (!paused&&visible&&!document.hidden) frame = requestAnimationFrame(draw);
   }
   function requestDraw() { if (!frame&&!disposed&&visible&&!document.hidden) frame=requestAnimationFrame(draw); }
-  function resize() { const {width,height}=stage.getBoundingClientRect(); if(width&&height){ renderer.setSize(width,height,false); camera.aspect=width/height;camera.position.z=Math.max(5.1,6.1*SEAL_LENGTH_SCALE/camera.aspect);camera.lookAt(0,.22,0);camera.updateProjectionMatrix();requestDraw(); } }
+  function resize() {
+    const {width,height}=stage.getBoundingClientRect();
+    if(width&&height){
+      renderer.setSize(width,height,false); camera.aspect=width/height;
+      const distance=Math.max(7.5,10.5/camera.aspect);
+      camera.position.set(1.1,.38,1).normalize().multiplyScalar(distance);
+      camera.lookAt(0,.04,0); camera.updateProjectionMatrix(); requestDraw();
+    }
+  }
   const resizeObserver=new ResizeObserver(resize); resizeObserver.observe(stage);
   const intersection=new IntersectionObserver(([entry])=>{ visible=entry.isIntersecting; if(visible){last=0;requestDraw();}else{cancelAnimationFrame(frame);frame=0;} }); intersection.observe(stage);
   function controls() { motionButton.textContent=paused?'Play motion':'Pause motion';hopButton.textContent=paused?'Happy pose':'Happy hop';motionButton.setAttribute('aria-pressed',String(paused));stage.dataset.motion=paused?'paused':'playing'; }
@@ -188,6 +219,6 @@ async function start() {
   });
   window.addEventListener('pageshow',()=>{if(!disposed){last=0;requestDraw();}});
   fallback.hidden=true;for(const button of [waveButton,hopButton,motionButton])button.disabled=false;
-  stage.dataset.status='ready';stage.dataset.lengthScale=String(SEAL_LENGTH_SCALE);controls();resize();requestDraw();
+  stage.dataset.status='ready';stage.dataset.bodyShape='longitudinal';controls();resize();requestDraw();
 }
 if(canvas)start().catch(unavailable);

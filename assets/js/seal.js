@@ -85,12 +85,13 @@ async function start() {
     // Zero slope at the join avoids a neck, overlap, or separate torso silhouette.
     const bodyZ = z < 0 ? z - 1.4 * z * z : z;
     positions.setXYZ(i, positions.getX(i) * 1.22 * fullness,
-      Math.max(-.76, y * 1.12),
+      // Compress the lower hemisphere smoothly; retain a shallow curved belly.
+      y < 0 ? y * 1.12 + .36 * y * y : y * 1.12,
       bodyZ * .94 * fullness);
   }
   plushGeometry.computeVertexNormals();
   // A damped spring drives a small traveling wobble in the rear of the body.
-  // The face and flat contact patch stay stable; this is a soft-body visual effect.
+  // The face and lowest resting point stay stable; this is a soft-body visual effect.
   const jellyUniform = {value: 0};
   const jellyPhase = {value: 0};
   const bodyFur = fur.clone();
